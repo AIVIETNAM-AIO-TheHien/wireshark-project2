@@ -1,0 +1,61 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Task outputs, handoff bundles, and captures (never commit binary or real lab data)
+out/
+output/
+outputs/
+captures/
+handoff/
+artifacts/
+reports/
+screenshots/
+tmp/
+
+# Packet capture files and PDML exports
+*.pcap
+*.pcapng
+*.cap
+*.dmp
+*.pdml
+*.xml
+
+# Submission archives, documents, media, and generated logs/tables
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.pdf
+*.docx
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.log
+*.csv
+*.json
+*.sha256
+
+# Preserve project metadata if any JSON/XML config is explicitly tracked later
+!pyproject.toml
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
