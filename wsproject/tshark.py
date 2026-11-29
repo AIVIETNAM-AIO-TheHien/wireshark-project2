@@ -121,19 +121,24 @@ class PdmlProto:
         return fld.value if fld is not None else default
 
     def get_int(self, name: str, base: int = 0) -> int | None:
-        """Return integer parsed from first matching field's `show` (or `unmaskedvalue`/`value`)."""
+        """Return integer parsed from first matching field's `show` (or `value`/`unmaskedvalue`)."""
         fld = self.find_first(name)
         if fld is None:
             return None
+        show_norm = fld.show.strip().lower()
+        if show_norm == "true":
+            return 1
+        if show_norm == "false":
+            return 0
         val = safe_int(fld.show, base=base)
         if val is not None:
             return val
-        if fld.unmaskedvalue:
-            val = safe_int(fld.unmaskedvalue, base=16)
+        if fld.value:
+            val = safe_int(fld.value, base=16)
             if val is not None:
                 return val
-        if fld.value:
-            return safe_int(fld.value, base=16)
+        if fld.unmaskedvalue:
+            return safe_int(fld.unmaskedvalue, base=16)
         return None
 
 
