@@ -1,0 +1,546 @@
+{
+  "analyzer": "smtp",
+  "evidence": [
+    {
+      "claim": "TCP three-way handshake and MSS negotiation",
+      "details": "client_mss=1460, server_mss=1363",
+      "frames": [
+        1,
+        2,
+        3
+      ],
+      "status": "observed"
+    },
+    {
+      "claim": "SMTP 220 server greeting and client ACK arithmetic",
+      "details": "1 + 49 = 50",
+      "frames": [
+        4,
+        5
+      ],
+      "status": "observed"
+    },
+    {
+      "claim": "SMTP DATA terminator (<CRLF>.<CRLF>) and IMF reassembled frame",
+      "details": "terminator_frame=34, imf_frame=34",
+      "frames": [
+        34
+      ],
+      "status": "observed"
+    },
+    {
+      "claim": "TCP retransmissions mapped to original segments",
+      "details": "count=1",
+      "frames": [
+        14,
+        15
+      ],
+      "status": "observed"
+    },
+    {
+      "claim": "TCP duplicate ACKs mapped to original ACK",
+      "details": "count=1",
+      "frames": [
+        16,
+        17
+      ],
+      "status": "observed"
+    },
+    {
+      "claim": "TCP FIN/ACK teardown sequence",
+      "details": "graceful_complete=True",
+      "frames": [
+        42,
+        43,
+        44,
+        45
+      ],
+      "status": "observed"
+    }
+  ],
+  "input_file": "evidence/reference/smtp-2026.pcapng",
+  "input_sha256": "684a817c2637110b057f8b1dec510316a6d37b2400875ae2e687f408efa91642",
+  "metrics": {
+    "connection": {
+      "client_ip": "10.35.3.213",
+      "client_port": 51319,
+      "client_to_server_frames": 23,
+      "duration_sec": 48.455576,
+      "end_time_epoch": 1569972644.407799,
+      "first_frame": 1,
+      "last_frame": 45,
+      "server_ip": "171.64.13.18",
+      "server_port": 25,
+      "server_to_client_frames": 22,
+      "start_time_epoch": 1569972595.952223,
+      "tcp_stream": 0,
+      "total_frames": 45
+    },
+    "data_terminator_and_imf": {
+      "data_command_frames": [
+        20
+      ],
+      "data_terminator_found": true,
+      "data_terminator_frame": 34,
+      "data_terminator_spanning_frames": [
+        32,
+        34
+      ],
+      "imf_frames": [
+        34
+      ],
+      "primary_imf_frame": 34,
+      "same_frame": true,
+      "tcp_reassembled_segment_frames": []
+    },
+    "dialogue": [
+      {
+        "deduped_retransmission_frames": [],
+        "direction": "server_to_client",
+        "first_line": "220 smtp-unencrypted.stanford.edu ESMTP Postfix",
+        "frames": [
+          4
+        ],
+        "kind": "reply",
+        "order": 1,
+        "reassembled": false,
+        "text": "220 smtp-unencrypted.stanford.edu ESMTP Postfix",
+        "verb_or_code": "220"
+      },
+      {
+        "deduped_retransmission_frames": [],
+        "direction": "client_to_server",
+        "first_line": "HELO mycomputer.stanford.edu",
+        "frames": [
+          6
+        ],
+        "kind": "command",
+        "order": 2,
+        "reassembled": false,
+        "text": "HELO mycomputer.stanford.edu",
+        "verb_or_code": "HELO"
+      },
+      {
+        "deduped_retransmission_frames": [],
+        "direction": "server_to_client",
+        "first_line": "250 smtp-unencrypted.stanford.edu",
+        "frames": [
+          8
+        ],
+        "kind": "reply",
+        "order": 3,
+        "reassembled": false,
+        "text": "250 smtp-unencrypted.stanford.edu",
+        "verb_or_code": "250"
+      },
+      {
+        "deduped_retransmission_frames": [],
+        "direction": "client_to_server",
+        "first_line": "MAIL FROM: ms.frizzle@MagicSchoolBus.com",
+        "frames": [
+          10
+        ],
+        "kind": "command",
+        "order": 4,
+        "reassembled": false,
+        "text": "MAIL FROM: ms.frizzle@MagicSchoolBus.com",
+        "verb_or_code": "MAIL"
+      },
+      {
+        "deduped_retransmission_frames": [],
+        "direction": "server_to_client",
+        "first_line": "250 2.1.0 Ok",
+        "frames": [
+          12
+        ],
+        "kind": "reply",
+        "order": 5,
+        "reassembled": false,
+        "text": "250 2.1.0 Ok",
+        "verb_or_code": "250"
+      },
+      {
+        "deduped_retransmission_frames": [
+          15
+        ],
+        "direction": "client_to_server",
+        "first_line": "RCPT TO: emarx1@stanford.edu",
+        "frames": [
+          14
+        ],
+        "kind": "command",
+        "order": 6,
+        "reassembled": false,
+        "text": "RCPT TO: emarx1@stanford.edu",
+        "verb_or_code": "RCPT"
+      },
+      {
+        "deduped_retransmission_frames": [],
+        "direction": "server_to_client",
+        "first_line": "250 2.1.5 Ok",
+        "frames": [
+          18
+        ],
+        "kind": "reply",
+        "order": 7,
+        "reassembled": false,
+        "text": "250 2.1.5 Ok",
+        "verb_or_code": "250"
+      },
+      {
+        "deduped_retransmission_frames": [],
+        "direction": "client_to_server",
+        "first_line": "DATA",
+        "frames": [
+          20
+        ],
+        "kind": "command",
+        "order": 8,
+        "reassembled": false,
+        "text": "DATA",
+        "verb_or_code": "DATA"
+      },
+      {
+        "deduped_retransmission_frames": [],
+        "direction": "server_to_client",
+        "first_line": "354 End data with <CR><LF>.<CR><LF>",
+        "frames": [
+          22
+        ],
+        "kind": "reply",
+        "order": 9,
+        "reassembled": false,
+        "text": "354 End data with <CR><LF>.<CR><LF>",
+        "verb_or_code": "354"
+      },
+      {
+        "deduped_retransmission_frames": [],
+        "direction": "client_to_server",
+        "first_line": "<CRLF>.<CRLF>",
+        "frames": [
+          34
+        ],
+        "kind": "data_terminator",
+        "order": 10,
+        "reassembled": true,
+        "text": "<CRLF>.<CRLF>",
+        "verb_or_code": "DATA_END"
+      },
+      {
+        "deduped_retransmission_frames": [],
+        "direction": "server_to_client",
+        "first_line": "250 2.0.0 Ok: queued as 779BA1200D2",
+        "frames": [
+          36
+        ],
+        "kind": "reply",
+        "order": 11,
+        "reassembled": false,
+        "text": "250 2.0.0 Ok: queued as 779BA1200D2",
+        "verb_or_code": "250"
+      },
+      {
+        "deduped_retransmission_frames": [],
+        "direction": "client_to_server",
+        "first_line": "QUIT",
+        "frames": [
+          38
+        ],
+        "kind": "command",
+        "order": 12,
+        "reassembled": false,
+        "text": "QUIT",
+        "verb_or_code": "QUIT"
+      },
+      {
+        "deduped_retransmission_frames": [],
+        "direction": "server_to_client",
+        "first_line": "221 2.0.0 Bye",
+        "frames": [
+          40
+        ],
+        "kind": "reply",
+        "order": 13,
+        "reassembled": false,
+        "text": "221 2.0.0 Bye",
+        "verb_or_code": "221"
+      }
+    ],
+    "duplicate_acks": [
+      {
+        "ack": 103,
+        "ack_raw": 3860462917,
+        "direction": "server_to_client",
+        "dup_ack_num": 1,
+        "frame_number": 17,
+        "kind": "duplicate_ack",
+        "original_ack_frame": 16,
+        "related_retransmission_frames": [],
+        "requested_seq": 103,
+        "seq": 99,
+        "seq_raw": 1979425680,
+        "tcp_len": 0,
+        "tsecr": 997623294,
+        "tsval": 2309262652
+      }
+    ],
+    "envelope_vs_imf": {
+      "comparison": {
+        "recipients_covered_by_to_or_cc": true,
+        "recipients_match_to": true,
+        "sender_matches": true
+      },
+      "envelope": {
+        "mail_from": "ms.frizzle@magicschoolbus.com",
+        "mail_from_frames": [
+          10
+        ],
+        "mail_from_raw": "MAIL FROM: ms.frizzle@MagicSchoolBus.com",
+        "rcpt_to": [
+          "emarx1@stanford.edu"
+        ],
+        "rcpt_to_frames": [
+          14
+        ],
+        "rcpt_to_raw": [
+          "RCPT TO: emarx1@stanford.edu"
+        ]
+      },
+      "imf": {
+        "cc_addresses": [],
+        "cc_raw": [],
+        "date": null,
+        "from_address": "ms.frizzle@magicschoolbus.com",
+        "from_raw": "ms.frizzle@MagicSchoolBus.com",
+        "headers": {
+          "From": [
+            "ms.frizzle@MagicSchoolBus.com"
+          ],
+          "Subject": [
+            "Field trip"
+          ],
+          "To": [
+            "emarx1@stanford.edu"
+          ]
+        },
+        "imf_frames": [
+          34
+        ],
+        "message_id": null,
+        "primary_imf_frame": 34,
+        "subject": "Field trip",
+        "tcp_reassembled_segment_frames": [],
+        "to_addresses": [
+          "emarx1@stanford.edu"
+        ],
+        "to_raw": [
+          "emarx1@stanford.edu"
+        ]
+      }
+    },
+    "greeting": {
+      "ack_arithmetic": {
+        "expected_client_ack": 50,
+        "expected_client_ack_raw": 1979425631,
+        "formula": "1 + 49 = 50",
+        "observed_client_ack": 50,
+        "observed_client_ack_raw": 1979425631,
+        "raw_matches": true,
+        "relative_matches": true
+      },
+      "client_ack_frame": 5,
+      "client_ack_is_pure_ack": true,
+      "greeting_frame": 4,
+      "greeting_frames": [
+        4
+      ],
+      "greeting_seq": 1,
+      "greeting_seq_raw": 1979425582,
+      "greeting_tcp_len": 49,
+      "greeting_text": "220 smtp-unencrypted.stanford.edu ESMTP Postfix",
+      "observed": true
+    },
+    "handshake": {
+      "ack": {
+        "ack": 1,
+        "ack_raw": 1979425582,
+        "direction": "client_to_server",
+        "flags": "ACK",
+        "frame_number": 3,
+        "mss": null,
+        "seq": 1,
+        "seq_raw": 3860462815,
+        "tcp_len": 0,
+        "time_epoch": 1569972595.954563,
+        "tsecr": 2309251143,
+        "tsval": 997611849,
+        "window": 65535
+      },
+      "complete": true,
+      "handshake_arithmetic_valid": true,
+      "mss": {
+        "client_mss": 1460,
+        "client_mss_frame": 1,
+        "effective_mss": 1363,
+        "server_mss": 1363,
+        "server_mss_frame": 2
+      },
+      "syn": {
+        "ack": 0,
+        "ack_raw": 0,
+        "direction": "client_to_server",
+        "flags": "SYN",
+        "frame_number": 1,
+        "mss": 1460,
+        "seq": 0,
+        "seq_raw": 3860462814,
+        "tcp_len": 0,
+        "time_epoch": 1569972595.952223,
+        "tsecr": 0,
+        "tsval": 997611847,
+        "window": 65535
+      },
+      "syn_ack": {
+        "ack": 1,
+        "ack_raw": 3860462815,
+        "direction": "server_to_client",
+        "flags": "SYN,ACK",
+        "frame_number": 2,
+        "mss": 1363,
+        "seq": 0,
+        "seq_raw": 1979425581,
+        "tcp_len": 0,
+        "time_epoch": 1569972595.954489,
+        "tsecr": 997611847,
+        "tsval": 2309251143,
+        "window": 4089
+      }
+    },
+    "payload_counts": {
+      "client_to_server_payload_frames": 12,
+      "data_phase_frame_numbers": [
+        24,
+        26,
+        28,
+        30,
+        32,
+        34
+      ],
+      "data_phase_retransmitted_frame_numbers": [],
+      "data_phase_retransmitted_frames": 0,
+      "data_phase_total_payload_frames": 6,
+      "data_phase_unique_payload_frames": 6,
+      "retransmitted_payload_frames": 1,
+      "server_to_client_payload_frames": 7,
+      "total_payload_frames": 19,
+      "total_stream_frames": 45,
+      "unique_payload_frames": 18
+    },
+    "retransmissions": [
+      {
+        "ack": 99,
+        "ack_raw": 1979425680,
+        "delta_time_sec": 0.044983,
+        "direction": "client_to_server",
+        "frame_number": 15,
+        "kind": "retransmission",
+        "original_frame": 14,
+        "original_frames": [
+          14
+        ],
+        "original_tsecr": 2309259881,
+        "original_tsval": 997623249,
+        "partial_new_bytes": 0,
+        "retransmission_type": "retransmission",
+        "seq": 73,
+        "seq_raw": 3860462887,
+        "tcp_len": 30,
+        "tsecr": 2309259881,
+        "tsval": 997623294
+      }
+    ],
+    "teardown": {
+      "events": [
+        {
+          "ack": 265,
+          "ack_raw": 3860463079,
+          "direction": "server_to_client",
+          "flags": "FIN,ACK",
+          "frame_number": 42,
+          "seq": 202,
+          "seq_raw": 1979425783,
+          "tcp_len": 0,
+          "time_epoch": 1569972644.401384,
+          "tsecr": 997659990,
+          "tsval": 2309299589
+        },
+        {
+          "ack": 203,
+          "ack_raw": 1979425784,
+          "direction": "client_to_server",
+          "flags": "ACK",
+          "frame_number": 43,
+          "seq": 265,
+          "seq_raw": 3860463079,
+          "tcp_len": 0,
+          "time_epoch": 1569972644.401422,
+          "tsecr": 2309299589,
+          "tsval": 997659993
+        },
+        {
+          "ack": 203,
+          "ack_raw": 1979425784,
+          "direction": "client_to_server",
+          "flags": "FIN,ACK",
+          "frame_number": 44,
+          "seq": 265,
+          "seq_raw": 3860463079,
+          "tcp_len": 0,
+          "time_epoch": 1569972644.401682,
+          "tsecr": 2309299589,
+          "tsval": 997659993
+        },
+        {
+          "ack": 266,
+          "ack_raw": 3860463080,
+          "direction": "server_to_client",
+          "flags": "ACK",
+          "frame_number": 45,
+          "seq": 203,
+          "seq_raw": 1979425784,
+          "tcp_len": 0,
+          "time_epoch": 1569972644.407799,
+          "tsecr": 997659993,
+          "tsval": 2309299596
+        }
+      ],
+      "fin_ack_verifications": [
+        {
+          "ack_frame": 43,
+          "expected_ack": 203,
+          "fin_direction": "server_to_client",
+          "fin_frame": 42,
+          "fin_seq": 202,
+          "fin_tcp_len": 0,
+          "matches": true,
+          "observed_ack": 203
+        },
+        {
+          "ack_frame": 45,
+          "expected_ack": 266,
+          "fin_direction": "client_to_server",
+          "fin_frame": 44,
+          "fin_seq": 265,
+          "fin_tcp_len": 0,
+          "matches": true,
+          "observed_ack": 266
+        }
+      ],
+      "graceful_fin_complete": true,
+      "initiator": "server",
+      "observed": true,
+      "rst_observed": false
+    }
+  },
+  "schema_version": "1.0.0"
+}

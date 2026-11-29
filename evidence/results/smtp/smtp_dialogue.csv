@@ -1,0 +1,14 @@
+order,direction,kind,verb_or_code,frames,reassembled,deduped_retransmission_frames,first_line
+1,server_to_client,reply,220,4,false,,220 smtp-unencrypted.stanford.edu ESMTP Postfix
+2,client_to_server,command,HELO,6,false,,HELO mycomputer.stanford.edu
+3,server_to_client,reply,250,8,false,,250 smtp-unencrypted.stanford.edu
+4,client_to_server,command,MAIL,10,false,,MAIL FROM: ms.frizzle@MagicSchoolBus.com
+5,server_to_client,reply,250,12,false,,250 2.1.0 Ok
+6,client_to_server,command,RCPT,14,false,15,RCPT TO: emarx1@stanford.edu
+7,server_to_client,reply,250,18,false,,250 2.1.5 Ok
+8,client_to_server,command,DATA,20,false,,DATA
+9,server_to_client,reply,354,22,false,,354 End data with <CR><LF>.<CR><LF>
+10,client_to_server,data_terminator,DATA_END,34,true,,<CRLF>.<CRLF>
+11,server_to_client,reply,250,36,false,,250 2.0.0 Ok: queued as 779BA1200D2
+12,client_to_server,command,QUIT,38,false,,QUIT
+13,server_to_client,reply,221,40,false,,221 2.0.0 Bye

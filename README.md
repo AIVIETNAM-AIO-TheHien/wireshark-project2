@@ -2,9 +2,25 @@
 
 Public educational Wireshark lab CLI for capturing and analyzing **SMTP**, **DNS (UDP/TCP)**, and **Traceroute (UDP port 53 + ICMP)** traffic using Python 3.9+ stdlib and TShark PDML (`tshark -2 -T pdml`).
 
-## Repository inputs and outputs
+## Evidence included
 
-Keep the course capture and the generated captures, transcripts, analysis, and screenshots in a local working folder. The examples use the ignored directories `captures/` and `out/`.
+The [evidence index](evidence/evidence-index.md) maps all 13 experiments to capture frames, console logs and marked screenshots. Run the analysis on a fresh clone with Python and TShark.
+
+- Three original captures for SMTP, DNS and traceroute, with capture hashes in [SHA256SUMS.txt](evidence/SHA256SUMS.txt).
+- 21 marked Wireshark screenshots in [evidence/images/](evidence/images/).
+- Analysis tables and JSON in [evidence/results/](evidence/results/).
+
+From the repo root, verify the published evidence and regenerate the analysis into `out/replay`.
+
+```bash
+(cd evidence && sha256sum -c SHA256SUMS.txt)
+python3 -m wsproject verify --out evidence/results --images evidence/images
+python3 -m wsproject analyze all \
+  --smtp evidence/reference/smtp-2026.pcapng \
+  --dns evidence/dns_udp_tcp.pcapng \
+  --trace evidence/traceroute.pcapng \
+  --out out/replay
+```
 
 ## Prerequisites (WSL Ubuntu)
 

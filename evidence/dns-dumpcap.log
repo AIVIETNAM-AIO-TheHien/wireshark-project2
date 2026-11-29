@@ -1,0 +1,4 @@
+Capturing on 'eth0'
+File: dns_udp_tcp.pcapng
+Packets captured: 54
+Packets received/dropped on interface 'eth0': 54/0 (pcap:0/dumpcap:0/flushed:0/ps_ifdrop:0) (100.0%)

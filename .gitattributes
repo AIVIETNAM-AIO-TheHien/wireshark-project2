@@ -1,0 +1,3 @@
+/evidence/** text=auto eol=lf
+/evidence/**/*.pcapng binary
+/evidence/**/*.png binary

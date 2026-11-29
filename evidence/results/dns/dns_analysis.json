@@ -1,0 +1,4701 @@
+{
+  "analyzer": "dns",
+  "evidence": [
+    {
+      "claim": "UDP recursive DNS exchange for tuoitre.vn via 8.8.8.8",
+      "details": "tx_id=0x9358, packets=2, legacy_512b_udp=True",
+      "frames": [
+        1,
+        2
+      ],
+      "status": "observed"
+    },
+    {
+      "claim": "TCP DNS exchange (set vc) for tuoitre.vn via 8.8.8.8",
+      "details": "tx_id=0x595e, packets=10, len_prefixes=28/76, closure=graceful_fin_complete",
+      "frames": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        19,
+        21
+      ],
+      "status": "observed"
+    },
+    {
+      "claim": "Direct query for tuoitre.vn to root server 198.41.0.4",
+      "details": "transport=udp, rcode=NOERROR, authority_rrs=8",
+      "frames": [
+        33,
+        34
+      ],
+      "status": "observed"
+    },
+    {
+      "claim": "Root server IPv4 198.41.0.4 observed in capture DNS answer",
+      "details": "Learned dynamically from root-servers.net A record in capture.",
+      "frames": [
+        32
+      ],
+      "status": "observed"
+    },
+    {
+      "claim": "Genuine UDP TC=1 followed by TCP retry of tuoitre.vn (A) to root peer 198.41.0.4",
+      "details": "time_delta_ms=102.402",
+      "frames": [
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "status": "observed"
+    }
+  ],
+  "input_file": "evidence/dns_udp_tcp.pcapng",
+  "input_sha256": "6cf72f565e12a536fcd07873655a86e5c79721a832f040c7280f982c5f96d787",
+  "metrics": {
+    "exchanges": [
+      {
+        "client_ip": "172.25.66.57",
+        "client_port": 49055,
+        "closure": {
+          "applicable": false,
+          "events": [],
+          "frames": [],
+          "initiator": null,
+          "status": "not_applicable_udp_stateless"
+        },
+        "edns0": {
+          "legacy_512b_udp": true,
+          "query_edns0_present": false,
+          "query_edns0_udp_size": null,
+          "response_edns0_present": false,
+          "response_edns0_udp_size": null
+        },
+        "exchange_id": 1,
+        "first_to_answer_ms": 54.569,
+        "length_prefixes": {
+          "applicable": false,
+          "query_length_prefix": null,
+          "response_length_prefix": null
+        },
+        "qclass": 1,
+        "qname": "tuoitre.vn",
+        "qtype": 1,
+        "qtype_name": "A",
+        "query_counts": {
+          "ancount": 0,
+          "arcount": 0,
+          "nscount": 0,
+          "qdcount": 1
+        },
+        "query_dns_message_bytes": 28,
+        "query_flags": {
+          "aa": 0,
+          "ad": 0,
+          "cd": 0,
+          "opcode": 0,
+          "qr": 0,
+          "ra": 0,
+          "raw_hex": "0x0100",
+          "rcode": 0,
+          "rcode_name": "NOERROR",
+          "rd": 1,
+          "tc": 0,
+          "z": 0
+        },
+        "query_frame": 1,
+        "query_timestamp_epoch": 1795971302.3745925,
+        "query_timestamp_relative": 0.0,
+        "query_udp_length": 36,
+        "question_wire": {
+          "labels": [
+            {
+              "hex": "0774756f69747265",
+              "label": "tuoitre",
+              "length": 7
+            },
+            {
+              "hex": "02766e",
+              "label": "vn",
+              "length": 2
+            },
+            {
+              "hex": "00",
+              "label": "",
+              "length": 0
+            }
+          ],
+          "observed_qname_hex": "0774756f6974726502766e00",
+          "observed_question_hex": "0774756f6974726502766e0000010001",
+          "qclass": 1,
+          "qclass_name": "IN",
+          "qname": "tuoitre.vn",
+          "qtype": 1,
+          "qtype_name": "A",
+          "rfc1035_qname_hex": "0774756f6974726502766e00",
+          "rfc1035_question_bytes": 16,
+          "rfc1035_question_hex": "0774756f6974726502766e0000010001",
+          "wire_matches_rfc1035": true
+        },
+        "response_counts": {
+          "ancount": 3,
+          "arcount": 0,
+          "nscount": 0,
+          "qdcount": 1
+        },
+        "response_dns_message_bytes": 76,
+        "response_flags": {
+          "aa": 0,
+          "ad": 0,
+          "cd": 0,
+          "opcode": 0,
+          "qr": 1,
+          "ra": 1,
+          "raw_hex": "0x8180",
+          "rcode": 0,
+          "rcode_name": "NOERROR",
+          "rd": 1,
+          "tc": 0,
+          "z": 0
+        },
+        "response_frame": 2,
+        "response_timestamp_epoch": 1795971302.4291618,
+        "response_timestamp_relative": 0.054569239,
+        "response_udp_length": 84,
+        "rrs": [
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 2,
+            "name": "tuoitre.vn",
+            "raw_hex": "c00c000100010000012c00040ee10a18",
+            "rdata": "14.225.10.24",
+            "rdlength": 4,
+            "section": "answer",
+            "ttl": 300,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 2,
+            "name": "tuoitre.vn",
+            "raw_hex": "c00c000100010000012c00047b1e977d",
+            "rdata": "123.30.151.125",
+            "rdlength": 4,
+            "section": "answer",
+            "ttl": 300,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 2,
+            "name": "tuoitre.vn",
+            "raw_hex": "c00c000100010000012c00040ee1c793",
+            "rdata": "14.225.199.147",
+            "rdlength": 4,
+            "section": "answer",
+            "ttl": 300,
+            "type_code": 1,
+            "type_name": "A"
+          }
+        ],
+        "rtt_ms": 54.569,
+        "server_ip": "8.8.8.8",
+        "server_port": 53,
+        "tcp_stream": null,
+        "traffic": {
+          "handshake_frames": [],
+          "overhead_ratio": 0.35,
+          "packet_count": 2,
+          "session_duration_ms": 54.569,
+          "stream_frames": [
+            1,
+            2
+          ],
+          "total_dns_length_prefix_bytes": 0,
+          "total_dns_message_bytes": 104,
+          "total_frame_bytes": 188,
+          "total_ip_header_bytes": 40,
+          "total_ip_plus_transport_header_bytes": 56,
+          "total_protocol_overhead_bytes": 56,
+          "total_transport_header_bytes": 16
+        },
+        "transport": "udp",
+        "tx_id": 37720,
+        "tx_id_hex": "0x9358"
+      },
+      {
+        "client_ip": "172.25.66.57",
+        "client_port": 37251,
+        "closure": {
+          "applicable": false,
+          "events": [],
+          "frames": [],
+          "initiator": null,
+          "status": "not_applicable_udp_stateless"
+        },
+        "edns0": {
+          "legacy_512b_udp": true,
+          "query_edns0_present": false,
+          "query_edns0_udp_size": null,
+          "response_edns0_present": false,
+          "response_edns0_udp_size": null
+        },
+        "exchange_id": 2,
+        "first_to_answer_ms": 56.283,
+        "length_prefixes": {
+          "applicable": false,
+          "query_length_prefix": null,
+          "response_length_prefix": null
+        },
+        "qclass": 1,
+        "qname": "tuoitre.vn",
+        "qtype": 28,
+        "qtype_name": "AAAA",
+        "query_counts": {
+          "ancount": 0,
+          "arcount": 0,
+          "nscount": 0,
+          "qdcount": 1
+        },
+        "query_dns_message_bytes": 28,
+        "query_flags": {
+          "aa": 0,
+          "ad": 0,
+          "cd": 0,
+          "opcode": 0,
+          "qr": 0,
+          "ra": 0,
+          "raw_hex": "0x0100",
+          "rcode": 0,
+          "rcode_name": "NOERROR",
+          "rd": 1,
+          "tc": 0,
+          "z": 0
+        },
+        "query_frame": 3,
+        "query_timestamp_epoch": 1795971302.430022,
+        "query_timestamp_relative": 0.055429336,
+        "query_udp_length": 36,
+        "question_wire": {
+          "labels": [
+            {
+              "hex": "0774756f69747265",
+              "label": "tuoitre",
+              "length": 7
+            },
+            {
+              "hex": "02766e",
+              "label": "vn",
+              "length": 2
+            },
+            {
+              "hex": "00",
+              "label": "",
+              "length": 0
+            }
+          ],
+          "observed_qname_hex": "0774756f6974726502766e00",
+          "observed_question_hex": "0774756f6974726502766e00001c0001",
+          "qclass": 1,
+          "qclass_name": "IN",
+          "qname": "tuoitre.vn",
+          "qtype": 28,
+          "qtype_name": "AAAA",
+          "rfc1035_qname_hex": "0774756f6974726502766e00",
+          "rfc1035_question_bytes": 16,
+          "rfc1035_question_hex": "0774756f6974726502766e00001c0001",
+          "wire_matches_rfc1035": true
+        },
+        "response_counts": {
+          "ancount": 0,
+          "arcount": 0,
+          "nscount": 1,
+          "qdcount": 1
+        },
+        "response_dns_message_bytes": 93,
+        "response_flags": {
+          "aa": 0,
+          "ad": 0,
+          "cd": 0,
+          "opcode": 0,
+          "qr": 1,
+          "ra": 1,
+          "raw_hex": "0x8180",
+          "rcode": 0,
+          "rcode_name": "NOERROR",
+          "rd": 1,
+          "tc": 0,
+          "z": 0
+        },
+        "response_frame": 4,
+        "response_timestamp_epoch": 1795971302.4863045,
+        "response_timestamp_relative": 0.11171175,
+        "response_udp_length": 101,
+        "rrs": [
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 4,
+            "name": "tuoitre.vn",
+            "raw_hex": "c00c00060001000001e00035076465626f726168026e730a636c6f7564666c61726503636f6d0003646e73c033905458cc000027100000096000093a8000000708",
+            "rdata": "deborah.ns.cloudflare.com",
+            "rdlength": 53,
+            "section": "authority",
+            "ttl": 480,
+            "type_code": 6,
+            "type_name": "SOA"
+          }
+        ],
+        "rtt_ms": 56.283,
+        "server_ip": "8.8.8.8",
+        "server_port": 53,
+        "tcp_stream": null,
+        "traffic": {
+          "handshake_frames": [],
+          "overhead_ratio": 0.3164,
+          "packet_count": 2,
+          "session_duration_ms": 56.283,
+          "stream_frames": [
+            3,
+            4
+          ],
+          "total_dns_length_prefix_bytes": 0,
+          "total_dns_message_bytes": 121,
+          "total_frame_bytes": 205,
+          "total_ip_header_bytes": 40,
+          "total_ip_plus_transport_header_bytes": 56,
+          "total_protocol_overhead_bytes": 56,
+          "total_transport_header_bytes": 16
+        },
+        "transport": "udp",
+        "tx_id": 42322,
+        "tx_id_hex": "0xa552"
+      },
+      {
+        "client_ip": "172.25.66.57",
+        "client_port": 38263,
+        "closure": {
+          "applicable": true,
+          "events": [
+            {
+              "ack": true,
+              "direction": "client_to_server",
+              "fin": true,
+              "frame_number": 17,
+              "rst": false,
+              "time_epoch": 1795971303.7858381
+            },
+            {
+              "ack": true,
+              "direction": "server_to_client",
+              "fin": true,
+              "frame_number": 19,
+              "rst": false,
+              "time_epoch": 1795971303.8344414
+            },
+            {
+              "ack": true,
+              "direction": "client_to_server",
+              "fin": false,
+              "frame_number": 21,
+              "rst": false,
+              "time_epoch": 1795971303.8344681
+            }
+          ],
+          "frames": [
+            17,
+            19,
+            21
+          ],
+          "initiator": "client",
+          "status": "graceful_fin_complete"
+        },
+        "edns0": {
+          "legacy_512b_udp": false,
+          "query_edns0_present": false,
+          "query_edns0_udp_size": null,
+          "response_edns0_present": false,
+          "response_edns0_udp_size": null
+        },
+        "exchange_id": 3,
+        "first_to_answer_ms": 107.52,
+        "length_prefixes": {
+          "applicable": true,
+          "query_length_prefix": 28,
+          "response_length_prefix": 76
+        },
+        "qclass": 1,
+        "qname": "tuoitre.vn",
+        "qtype": 1,
+        "qtype_name": "A",
+        "query_counts": {
+          "ancount": 0,
+          "arcount": 0,
+          "nscount": 0,
+          "qdcount": 1
+        },
+        "query_dns_message_bytes": 28,
+        "query_flags": {
+          "aa": 0,
+          "ad": 0,
+          "cd": 0,
+          "opcode": 0,
+          "qr": 0,
+          "ra": 0,
+          "raw_hex": "0x0100",
+          "rcode": 0,
+          "rcode_name": "NOERROR",
+          "rd": 1,
+          "tc": 0,
+          "z": 0
+        },
+        "query_frame": 12,
+        "query_timestamp_epoch": 1795971303.7283118,
+        "query_timestamp_relative": 1.353719035,
+        "query_udp_length": null,
+        "question_wire": {
+          "labels": [
+            {
+              "hex": "0774756f69747265",
+              "label": "tuoitre",
+              "length": 7
+            },
+            {
+              "hex": "02766e",
+              "label": "vn",
+              "length": 2
+            },
+            {
+              "hex": "00",
+              "label": "",
+              "length": 0
+            }
+          ],
+          "observed_qname_hex": "0774756f6974726502766e00",
+          "observed_question_hex": "0774756f6974726502766e0000010001",
+          "qclass": 1,
+          "qclass_name": "IN",
+          "qname": "tuoitre.vn",
+          "qtype": 1,
+          "qtype_name": "A",
+          "rfc1035_qname_hex": "0774756f6974726502766e00",
+          "rfc1035_question_bytes": 16,
+          "rfc1035_question_hex": "0774756f6974726502766e0000010001",
+          "wire_matches_rfc1035": true
+        },
+        "response_counts": {
+          "ancount": 3,
+          "arcount": 0,
+          "nscount": 0,
+          "qdcount": 1
+        },
+        "response_dns_message_bytes": 76,
+        "response_flags": {
+          "aa": 0,
+          "ad": 0,
+          "cd": 0,
+          "opcode": 0,
+          "qr": 1,
+          "ra": 1,
+          "raw_hex": "0x8180",
+          "rcode": 0,
+          "rcode_name": "NOERROR",
+          "rd": 1,
+          "tc": 0,
+          "z": 0
+        },
+        "response_frame": 14,
+        "response_timestamp_epoch": 1795971303.7854156,
+        "response_timestamp_relative": 1.410822994,
+        "response_udp_length": null,
+        "rrs": [
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 14,
+            "name": "tuoitre.vn",
+            "raw_hex": "c00c000100010000012c00040ee1c793",
+            "rdata": "14.225.199.147",
+            "rdlength": 4,
+            "section": "answer",
+            "ttl": 300,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 14,
+            "name": "tuoitre.vn",
+            "raw_hex": "c00c000100010000012c00040ee10a18",
+            "rdata": "14.225.10.24",
+            "rdlength": 4,
+            "section": "answer",
+            "ttl": 300,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 14,
+            "name": "tuoitre.vn",
+            "raw_hex": "c00c000100010000012c00047b1e977d",
+            "rdata": "123.30.151.125",
+            "rdlength": 4,
+            "section": "answer",
+            "ttl": 300,
+            "type_code": 1,
+            "type_name": "A"
+          }
+        ],
+        "rtt_ms": 57.104,
+        "server_ip": "8.8.8.8",
+        "server_port": 53,
+        "tcp_stream": 0,
+        "traffic": {
+          "handshake_frames": [
+            9,
+            10,
+            11
+          ],
+          "overhead_ratio": 0.8385,
+          "packet_count": 10,
+          "session_duration_ms": 156.572,
+          "stream_frames": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            17,
+            19,
+            21
+          ],
+          "total_dns_length_prefix_bytes": 4,
+          "total_dns_message_bytes": 104,
+          "total_frame_bytes": 784,
+          "total_ip_header_bytes": 200,
+          "total_ip_plus_transport_header_bytes": 536,
+          "total_protocol_overhead_bytes": 540,
+          "total_transport_header_bytes": 336
+        },
+        "transport": "tcp",
+        "tx_id": 22878,
+        "tx_id_hex": "0x595e"
+      },
+      {
+        "client_ip": "172.25.66.57",
+        "client_port": 40105,
+        "closure": {
+          "applicable": true,
+          "events": [
+            {
+              "ack": true,
+              "direction": "client_to_server",
+              "fin": true,
+              "frame_number": 26,
+              "rst": false,
+              "time_epoch": 1795971303.8844576
+            },
+            {
+              "ack": true,
+              "direction": "server_to_client",
+              "fin": true,
+              "frame_number": 27,
+              "rst": false,
+              "time_epoch": 1795971303.9312541
+            },
+            {
+              "ack": true,
+              "direction": "client_to_server",
+              "fin": false,
+              "frame_number": 28,
+              "rst": false,
+              "time_epoch": 1795971303.9312932
+            }
+          ],
+          "frames": [
+            26,
+            27,
+            28
+          ],
+          "initiator": "client",
+          "status": "graceful_fin_complete"
+        },
+        "edns0": {
+          "legacy_512b_udp": false,
+          "query_edns0_present": false,
+          "query_edns0_udp_size": null,
+          "response_edns0_present": false,
+          "response_edns0_udp_size": null
+        },
+        "exchange_id": 4,
+        "first_to_answer_ms": 98.328,
+        "length_prefixes": {
+          "applicable": true,
+          "query_length_prefix": 28,
+          "response_length_prefix": 93
+        },
+        "qclass": 1,
+        "qname": "tuoitre.vn",
+        "qtype": 28,
+        "qtype_name": "AAAA",
+        "query_counts": {
+          "ancount": 0,
+          "arcount": 0,
+          "nscount": 0,
+          "qdcount": 1
+        },
+        "query_dns_message_bytes": 28,
+        "query_flags": {
+          "aa": 0,
+          "ad": 0,
+          "cd": 0,
+          "opcode": 0,
+          "qr": 0,
+          "ra": 0,
+          "raw_hex": "0x0100",
+          "rcode": 0,
+          "rcode_name": "NOERROR",
+          "rd": 1,
+          "tc": 0,
+          "z": 0
+        },
+        "query_frame": 22,
+        "query_timestamp_epoch": 1795971303.8345425,
+        "query_timestamp_relative": 1.459949763,
+        "query_udp_length": null,
+        "question_wire": {
+          "labels": [
+            {
+              "hex": "0774756f69747265",
+              "label": "tuoitre",
+              "length": 7
+            },
+            {
+              "hex": "02766e",
+              "label": "vn",
+              "length": 2
+            },
+            {
+              "hex": "00",
+              "label": "",
+              "length": 0
+            }
+          ],
+          "observed_qname_hex": "0774756f6974726502766e00",
+          "observed_question_hex": "0774756f6974726502766e00001c0001",
+          "qclass": 1,
+          "qclass_name": "IN",
+          "qname": "tuoitre.vn",
+          "qtype": 28,
+          "qtype_name": "AAAA",
+          "rfc1035_qname_hex": "0774756f6974726502766e00",
+          "rfc1035_question_bytes": 16,
+          "rfc1035_question_hex": "0774756f6974726502766e00001c0001",
+          "wire_matches_rfc1035": true
+        },
+        "response_counts": {
+          "ancount": 0,
+          "arcount": 0,
+          "nscount": 1,
+          "qdcount": 1
+        },
+        "response_dns_message_bytes": 93,
+        "response_flags": {
+          "aa": 0,
+          "ad": 0,
+          "cd": 0,
+          "opcode": 0,
+          "qr": 1,
+          "ra": 1,
+          "raw_hex": "0x8180",
+          "rcode": 0,
+          "rcode_name": "NOERROR",
+          "rd": 1,
+          "tc": 0,
+          "z": 0
+        },
+        "response_frame": 24,
+        "response_timestamp_epoch": 1795971303.884145,
+        "response_timestamp_relative": 1.509552427,
+        "response_udp_length": null,
+        "rrs": [
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 24,
+            "name": "tuoitre.vn",
+            "raw_hex": "c00c00060001000001ae0035076465626f726168026e730a636c6f7564666c61726503636f6d0003646e73c033905458cc000027100000096000093a8000000708",
+            "rdata": "deborah.ns.cloudflare.com",
+            "rdlength": 53,
+            "section": "authority",
+            "ttl": 430,
+            "type_code": 6,
+            "type_name": "SOA"
+          }
+        ],
+        "rtt_ms": 49.603,
+        "server_ip": "8.8.8.8",
+        "server_port": 53,
+        "tcp_stream": 1,
+        "traffic": {
+          "handshake_frames": [
+            16,
+            18,
+            20
+          ],
+          "overhead_ratio": 0.8169,
+          "packet_count": 10,
+          "session_duration_ms": 145.476,
+          "stream_frames": [
+            16,
+            18,
+            20,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28
+          ],
+          "total_dns_length_prefix_bytes": 4,
+          "total_dns_message_bytes": 121,
+          "total_frame_bytes": 801,
+          "total_ip_header_bytes": 200,
+          "total_ip_plus_transport_header_bytes": 536,
+          "total_protocol_overhead_bytes": 540,
+          "total_transport_header_bytes": 336
+        },
+        "transport": "tcp",
+        "tx_id": 1037,
+        "tx_id_hex": "0x040d"
+      },
+      {
+        "client_ip": "172.25.66.57",
+        "client_port": 50282,
+        "closure": {
+          "applicable": false,
+          "events": [],
+          "frames": [],
+          "initiator": null,
+          "status": "not_applicable_udp_stateless"
+        },
+        "edns0": {
+          "legacy_512b_udp": true,
+          "query_edns0_present": false,
+          "query_edns0_udp_size": null,
+          "response_edns0_present": false,
+          "response_edns0_udp_size": null
+        },
+        "exchange_id": 5,
+        "first_to_answer_ms": 49.649,
+        "length_prefixes": {
+          "applicable": false,
+          "query_length_prefix": null,
+          "response_length_prefix": null
+        },
+        "qclass": 1,
+        "qname": ".",
+        "qtype": 2,
+        "qtype_name": "NS",
+        "query_counts": {
+          "ancount": 0,
+          "arcount": 0,
+          "nscount": 0,
+          "qdcount": 1
+        },
+        "query_dns_message_bytes": 17,
+        "query_flags": {
+          "aa": 0,
+          "ad": 0,
+          "cd": 0,
+          "opcode": 0,
+          "qr": 0,
+          "ra": 0,
+          "raw_hex": "0x0100",
+          "rcode": 0,
+          "rcode_name": "NOERROR",
+          "rd": 1,
+          "tc": 0,
+          "z": 0
+        },
+        "query_frame": 29,
+        "query_timestamp_epoch": 1795971305.6328375,
+        "query_timestamp_relative": 3.258244791,
+        "query_udp_length": 25,
+        "question_wire": {
+          "labels": [
+            {
+              "hex": "00",
+              "label": "",
+              "length": 0
+            }
+          ],
+          "observed_qname_hex": "00",
+          "observed_question_hex": "0000020001",
+          "qclass": 1,
+          "qclass_name": "IN",
+          "qname": ".",
+          "qtype": 2,
+          "qtype_name": "NS",
+          "rfc1035_qname_hex": "00",
+          "rfc1035_question_bytes": 5,
+          "rfc1035_question_hex": "0000020001",
+          "wire_matches_rfc1035": true
+        },
+        "response_counts": {
+          "ancount": 13,
+          "arcount": 0,
+          "nscount": 0,
+          "qdcount": 1
+        },
+        "response_dns_message_bytes": 228,
+        "response_flags": {
+          "aa": 0,
+          "ad": 0,
+          "cd": 0,
+          "opcode": 0,
+          "qr": 1,
+          "ra": 1,
+          "raw_hex": "0x8180",
+          "rcode": 0,
+          "rcode_name": "NOERROR",
+          "rd": 1,
+          "tc": 0,
+          "z": 0
+        },
+        "response_frame": 30,
+        "response_timestamp_epoch": 1795971305.6824865,
+        "response_timestamp_relative": 3.307893768,
+        "response_udp_length": 236,
+        "rrs": [
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 30,
+            "name": ".",
+            "raw_hex": "0000020001000154a3001401680c726f6f742d73657276657273036e657400",
+            "rdata": "h.root-servers.net",
+            "rdlength": 20,
+            "section": "answer",
+            "ttl": 87203,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 30,
+            "name": ".",
+            "raw_hex": "0000020001000154a30004016cc01e",
+            "rdata": "l.root-servers.net",
+            "rdlength": 4,
+            "section": "answer",
+            "ttl": 87203,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 30,
+            "name": ".",
+            "raw_hex": "0000020001000154a30004016bc01e",
+            "rdata": "k.root-servers.net",
+            "rdlength": 4,
+            "section": "answer",
+            "ttl": 87203,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 30,
+            "name": ".",
+            "raw_hex": "0000020001000154a300040169c01e",
+            "rdata": "i.root-servers.net",
+            "rdlength": 4,
+            "section": "answer",
+            "ttl": 87203,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 30,
+            "name": ".",
+            "raw_hex": "0000020001000154a300040161c01e",
+            "rdata": "a.root-servers.net",
+            "rdlength": 4,
+            "section": "answer",
+            "ttl": 87203,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 30,
+            "name": ".",
+            "raw_hex": "0000020001000154a30004016dc01e",
+            "rdata": "m.root-servers.net",
+            "rdlength": 4,
+            "section": "answer",
+            "ttl": 87203,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 30,
+            "name": ".",
+            "raw_hex": "0000020001000154a300040166c01e",
+            "rdata": "f.root-servers.net",
+            "rdlength": 4,
+            "section": "answer",
+            "ttl": 87203,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 30,
+            "name": ".",
+            "raw_hex": "0000020001000154a300040162c01e",
+            "rdata": "b.root-servers.net",
+            "rdlength": 4,
+            "section": "answer",
+            "ttl": 87203,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 30,
+            "name": ".",
+            "raw_hex": "0000020001000154a300040165c01e",
+            "rdata": "e.root-servers.net",
+            "rdlength": 4,
+            "section": "answer",
+            "ttl": 87203,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 30,
+            "name": ".",
+            "raw_hex": "0000020001000154a30004016ac01e",
+            "rdata": "j.root-servers.net",
+            "rdlength": 4,
+            "section": "answer",
+            "ttl": 87203,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 30,
+            "name": ".",
+            "raw_hex": "0000020001000154a300040164c01e",
+            "rdata": "d.root-servers.net",
+            "rdlength": 4,
+            "section": "answer",
+            "ttl": 87203,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 30,
+            "name": ".",
+            "raw_hex": "0000020001000154a300040167c01e",
+            "rdata": "g.root-servers.net",
+            "rdlength": 4,
+            "section": "answer",
+            "ttl": 87203,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 30,
+            "name": ".",
+            "raw_hex": "0000020001000154a300040163c01e",
+            "rdata": "c.root-servers.net",
+            "rdlength": 4,
+            "section": "answer",
+            "ttl": 87203,
+            "type_code": 2,
+            "type_name": "NS"
+          }
+        ],
+        "rtt_ms": 49.649,
+        "server_ip": "8.8.8.8",
+        "server_port": 53,
+        "tcp_stream": null,
+        "traffic": {
+          "handshake_frames": [],
+          "overhead_ratio": 0.186,
+          "packet_count": 2,
+          "session_duration_ms": 49.649,
+          "stream_frames": [
+            29,
+            30
+          ],
+          "total_dns_length_prefix_bytes": 0,
+          "total_dns_message_bytes": 245,
+          "total_frame_bytes": 329,
+          "total_ip_header_bytes": 40,
+          "total_ip_plus_transport_header_bytes": 56,
+          "total_protocol_overhead_bytes": 56,
+          "total_transport_header_bytes": 16
+        },
+        "transport": "udp",
+        "tx_id": 15665,
+        "tx_id_hex": "0x3d31"
+      },
+      {
+        "client_ip": "172.25.66.57",
+        "client_port": 48086,
+        "closure": {
+          "applicable": false,
+          "events": [],
+          "frames": [],
+          "initiator": null,
+          "status": "not_applicable_udp_stateless"
+        },
+        "edns0": {
+          "legacy_512b_udp": true,
+          "query_edns0_present": false,
+          "query_edns0_udp_size": null,
+          "response_edns0_present": false,
+          "response_edns0_udp_size": null
+        },
+        "exchange_id": 6,
+        "first_to_answer_ms": 117.457,
+        "length_prefixes": {
+          "applicable": false,
+          "query_length_prefix": null,
+          "response_length_prefix": null
+        },
+        "qclass": 1,
+        "qname": "a.root-servers.net",
+        "qtype": 1,
+        "qtype_name": "A",
+        "query_counts": {
+          "ancount": 0,
+          "arcount": 0,
+          "nscount": 0,
+          "qdcount": 1
+        },
+        "query_dns_message_bytes": 36,
+        "query_flags": {
+          "aa": 0,
+          "ad": 0,
+          "cd": 0,
+          "opcode": 0,
+          "qr": 0,
+          "ra": 0,
+          "raw_hex": "0x0100",
+          "rcode": 0,
+          "rcode_name": "NOERROR",
+          "rd": 1,
+          "tc": 0,
+          "z": 0
+        },
+        "query_frame": 31,
+        "query_timestamp_epoch": 1795971306.9357276,
+        "query_timestamp_relative": 4.561134941,
+        "query_udp_length": 44,
+        "question_wire": {
+          "labels": [
+            {
+              "hex": "0161",
+              "label": "a",
+              "length": 1
+            },
+            {
+              "hex": "0c726f6f742d73657276657273",
+              "label": "root-servers",
+              "length": 12
+            },
+            {
+              "hex": "036e6574",
+              "label": "net",
+              "length": 3
+            },
+            {
+              "hex": "00",
+              "label": "",
+              "length": 0
+            }
+          ],
+          "observed_qname_hex": "01610c726f6f742d73657276657273036e657400",
+          "observed_question_hex": "01610c726f6f742d73657276657273036e65740000010001",
+          "qclass": 1,
+          "qclass_name": "IN",
+          "qname": "a.root-servers.net",
+          "qtype": 1,
+          "qtype_name": "A",
+          "rfc1035_qname_hex": "01610c726f6f742d73657276657273036e657400",
+          "rfc1035_question_bytes": 24,
+          "rfc1035_question_hex": "01610c726f6f742d73657276657273036e65740000010001",
+          "wire_matches_rfc1035": true
+        },
+        "response_counts": {
+          "ancount": 1,
+          "arcount": 0,
+          "nscount": 0,
+          "qdcount": 1
+        },
+        "response_dns_message_bytes": 52,
+        "response_flags": {
+          "aa": 0,
+          "ad": 0,
+          "cd": 0,
+          "opcode": 0,
+          "qr": 1,
+          "ra": 1,
+          "raw_hex": "0x8180",
+          "rcode": 0,
+          "rcode_name": "NOERROR",
+          "rd": 1,
+          "tc": 0,
+          "z": 0
+        },
+        "response_frame": 32,
+        "response_timestamp_epoch": 1795971307.0531843,
+        "response_timestamp_relative": 4.678591559,
+        "response_udp_length": 60,
+        "rrs": [
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 32,
+            "name": "a.root-servers.net",
+            "raw_hex": "c00c000100010003f47f0004c6290004",
+            "rdata": "198.41.0.4",
+            "rdlength": 4,
+            "section": "answer",
+            "ttl": 259199,
+            "type_code": 1,
+            "type_name": "A"
+          }
+        ],
+        "rtt_ms": 117.457,
+        "server_ip": "8.8.8.8",
+        "server_port": 53,
+        "tcp_stream": null,
+        "traffic": {
+          "handshake_frames": [],
+          "overhead_ratio": 0.3889,
+          "packet_count": 2,
+          "session_duration_ms": 117.457,
+          "stream_frames": [
+            31,
+            32
+          ],
+          "total_dns_length_prefix_bytes": 0,
+          "total_dns_message_bytes": 88,
+          "total_frame_bytes": 172,
+          "total_ip_header_bytes": 40,
+          "total_ip_plus_transport_header_bytes": 56,
+          "total_protocol_overhead_bytes": 56,
+          "total_transport_header_bytes": 16
+        },
+        "transport": "udp",
+        "tx_id": 28981,
+        "tx_id_hex": "0x7135"
+      },
+      {
+        "client_ip": "172.25.66.57",
+        "client_port": 48849,
+        "closure": {
+          "applicable": false,
+          "events": [],
+          "frames": [],
+          "initiator": null,
+          "status": "not_applicable_udp_stateless"
+        },
+        "edns0": {
+          "legacy_512b_udp": true,
+          "query_edns0_present": false,
+          "query_edns0_udp_size": null,
+          "response_edns0_present": false,
+          "response_edns0_udp_size": null
+        },
+        "exchange_id": 7,
+        "first_to_answer_ms": 101.12,
+        "length_prefixes": {
+          "applicable": false,
+          "query_length_prefix": null,
+          "response_length_prefix": null
+        },
+        "qclass": 1,
+        "qname": "tuoitre.vn",
+        "qtype": 1,
+        "qtype_name": "A",
+        "query_counts": {
+          "ancount": 0,
+          "arcount": 0,
+          "nscount": 0,
+          "qdcount": 1
+        },
+        "query_dns_message_bytes": 28,
+        "query_flags": {
+          "aa": 0,
+          "ad": 0,
+          "cd": 0,
+          "opcode": 0,
+          "qr": 0,
+          "ra": 0,
+          "raw_hex": "0x0100",
+          "rcode": 0,
+          "rcode_name": "NOERROR",
+          "rd": 1,
+          "tc": 0,
+          "z": 0
+        },
+        "query_frame": 33,
+        "query_timestamp_epoch": 1795971308.2384155,
+        "query_timestamp_relative": 5.863822936,
+        "query_udp_length": 36,
+        "question_wire": {
+          "labels": [
+            {
+              "hex": "0774756f69747265",
+              "label": "tuoitre",
+              "length": 7
+            },
+            {
+              "hex": "02766e",
+              "label": "vn",
+              "length": 2
+            },
+            {
+              "hex": "00",
+              "label": "",
+              "length": 0
+            }
+          ],
+          "observed_qname_hex": "0774756f6974726502766e00",
+          "observed_question_hex": "0774756f6974726502766e0000010001",
+          "qclass": 1,
+          "qclass_name": "IN",
+          "qname": "tuoitre.vn",
+          "qtype": 1,
+          "qtype_name": "A",
+          "rfc1035_qname_hex": "0774756f6974726502766e00",
+          "rfc1035_question_bytes": 16,
+          "rfc1035_question_hex": "0774756f6974726502766e0000010001",
+          "wire_matches_rfc1035": true
+        },
+        "response_counts": {
+          "ancount": 0,
+          "arcount": 15,
+          "nscount": 8,
+          "qdcount": 1
+        },
+        "response_dns_message_bytes": 492,
+        "response_flags": {
+          "aa": 0,
+          "ad": 0,
+          "cd": 0,
+          "opcode": 0,
+          "qr": 1,
+          "ra": 0,
+          "raw_hex": "0x8300",
+          "rcode": 0,
+          "rcode_name": "NOERROR",
+          "rd": 1,
+          "tc": 1,
+          "z": 0
+        },
+        "response_frame": 34,
+        "response_timestamp_epoch": 1795971308.339535,
+        "response_timestamp_relative": 5.964942266,
+        "response_udp_length": 500,
+        "rrs": [
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 34,
+            "name": "vn",
+            "raw_hex": "c014000200010002a300001001630b646e732d73657276657273c014",
+            "rdata": "c.dns-servers.vn",
+            "rdlength": 16,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 34,
+            "name": "vn",
+            "raw_hex": "c014000200010002a30000040161c02a",
+            "rdata": "a.dns-servers.vn",
+            "rdlength": 4,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 34,
+            "name": "vn",
+            "raw_hex": "c014000200010002a30000040165c02a",
+            "rdata": "e.dns-servers.vn",
+            "rdlength": 4,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 34,
+            "name": "vn",
+            "raw_hex": "c014000200010002a30000040167c02a",
+            "rdata": "g.dns-servers.vn",
+            "rdlength": 4,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 34,
+            "name": "vn",
+            "raw_hex": "c014000200010002a30000040162c02a",
+            "rdata": "b.dns-servers.vn",
+            "rdlength": 4,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 34,
+            "name": "vn",
+            "raw_hex": "c014000200010002a30000040164c02a",
+            "rdata": "d.dns-servers.vn",
+            "rdlength": 4,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 34,
+            "name": "vn",
+            "raw_hex": "c014000200010002a30000040166c02a",
+            "rdata": "f.dns-servers.vn",
+            "rdlength": 4,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 34,
+            "name": "vn",
+            "raw_hex": "c014000200010002a30000040168c02a",
+            "rdata": "h.dns-servers.vn",
+            "rdlength": 4,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 34,
+            "name": "c.dns-servers.vn",
+            "raw_hex": "c028000100010002a3000004cb772669",
+            "rdata": "203.119.38.105",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 34,
+            "name": "c.dns-servers.vn",
+            "raw_hex": "c028001c00010002a300001020010dc8c00000070000000000000105",
+            "rdata": "2001:dc8:c000:7::105",
+            "rdlength": 16,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 28,
+            "type_name": "AAAA"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 34,
+            "name": "a.dns-servers.vn",
+            "raw_hex": "c044000100010002a3000004c2000112",
+            "rdata": "194.0.1.18",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 34,
+            "name": "a.dns-servers.vn",
+            "raw_hex": "c044001c00010002a300001020010678000400000000000000000012",
+            "rdata": "2001:678:4::12",
+            "rdlength": 16,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 28,
+            "type_name": "AAAA"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 34,
+            "name": "e.dns-servers.vn",
+            "raw_hex": "c054000100010002a3000004cb773c69",
+            "rdata": "203.119.60.105",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 34,
+            "name": "e.dns-servers.vn",
+            "raw_hex": "c054001c00010002a300001020010dc8100000020000000000000105",
+            "rdata": "2001:dc8:1000:2::105",
+            "rdlength": 16,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 28,
+            "type_name": "AAAA"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 34,
+            "name": "g.dns-servers.vn",
+            "raw_hex": "c064000100010002a3000004cc3dd873",
+            "rdata": "204.61.216.115",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 34,
+            "name": "g.dns-servers.vn",
+            "raw_hex": "c064001c00010002a3000010200105000014611500ad000000000001",
+            "rdata": "2001:500:14:6115:ad::1",
+            "rdlength": 16,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 28,
+            "type_name": "AAAA"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 34,
+            "name": "b.dns-servers.vn",
+            "raw_hex": "c074000100010002a3000004cb774969",
+            "rdata": "203.119.73.105",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 34,
+            "name": "b.dns-servers.vn",
+            "raw_hex": "c074001c00010002a300001020010dc8000100020000000000000105",
+            "rdata": "2001:dc8:1:2::105",
+            "rdlength": 16,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 28,
+            "type_name": "AAAA"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 34,
+            "name": "d.dns-servers.vn",
+            "raw_hex": "c084000100010002a3000004cb772c69",
+            "rdata": "203.119.44.105",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 34,
+            "name": "d.dns-servers.vn",
+            "raw_hex": "c084001c00010002a300001020010dc8800000020000000000000105",
+            "rdata": "2001:dc8:8000:2::105",
+            "rdlength": 16,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 28,
+            "type_name": "AAAA"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 34,
+            "name": "f.dns-servers.vn",
+            "raw_hex": "c094000100010002a3000004cb774469",
+            "rdata": "203.119.68.105",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 34,
+            "name": "f.dns-servers.vn",
+            "raw_hex": "c094001c00010002a300001020010dc8d00000020000000000000105",
+            "rdata": "2001:dc8:d000:2::105",
+            "rdlength": 16,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 28,
+            "type_name": "AAAA"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 34,
+            "name": "h.dns-servers.vn",
+            "raw_hex": "c0a4000100010002a3000004ca2f8e69",
+            "rdata": "202.47.142.105",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          }
+        ],
+        "rtt_ms": 101.12,
+        "server_ip": "198.41.0.4",
+        "server_port": 53,
+        "tcp_stream": null,
+        "traffic": {
+          "handshake_frames": [],
+          "overhead_ratio": 0.0972,
+          "packet_count": 2,
+          "session_duration_ms": 101.12,
+          "stream_frames": [
+            33,
+            34
+          ],
+          "total_dns_length_prefix_bytes": 0,
+          "total_dns_message_bytes": 520,
+          "total_frame_bytes": 604,
+          "total_ip_header_bytes": 40,
+          "total_ip_plus_transport_header_bytes": 56,
+          "total_protocol_overhead_bytes": 56,
+          "total_transport_header_bytes": 16
+        },
+        "transport": "udp",
+        "tx_id": 6282,
+        "tx_id_hex": "0x188a"
+      },
+      {
+        "client_ip": "172.25.66.57",
+        "client_port": 39883,
+        "closure": {
+          "applicable": true,
+          "events": [
+            {
+              "ack": true,
+              "direction": "client_to_server",
+              "fin": true,
+              "frame_number": 41,
+              "rst": false,
+              "time_epoch": 1795971308.5472126
+            },
+            {
+              "ack": true,
+              "direction": "server_to_client",
+              "fin": true,
+              "frame_number": 42,
+              "rst": false,
+              "time_epoch": 1795971308.6530542
+            },
+            {
+              "ack": true,
+              "direction": "client_to_server",
+              "fin": false,
+              "frame_number": 43,
+              "rst": false,
+              "time_epoch": 1795971308.6530995
+            }
+          ],
+          "frames": [
+            41,
+            42,
+            43
+          ],
+          "initiator": "client",
+          "status": "graceful_fin_complete"
+        },
+        "edns0": {
+          "legacy_512b_udp": false,
+          "query_edns0_present": false,
+          "query_edns0_udp_size": null,
+          "response_edns0_present": false,
+          "response_edns0_udp_size": null
+        },
+        "exchange_id": 8,
+        "first_to_answer_ms": 206.959,
+        "length_prefixes": {
+          "applicable": true,
+          "query_length_prefix": 28,
+          "response_length_prefix": 520
+        },
+        "qclass": 1,
+        "qname": "tuoitre.vn",
+        "qtype": 1,
+        "qtype_name": "A",
+        "query_counts": {
+          "ancount": 0,
+          "arcount": 0,
+          "nscount": 0,
+          "qdcount": 1
+        },
+        "query_dns_message_bytes": 28,
+        "query_flags": {
+          "aa": 0,
+          "ad": 0,
+          "cd": 0,
+          "opcode": 0,
+          "qr": 0,
+          "ra": 0,
+          "raw_hex": "0x0100",
+          "rcode": 0,
+          "rcode_name": "NOERROR",
+          "rd": 1,
+          "tc": 0,
+          "z": 0
+        },
+        "query_frame": 38,
+        "query_timestamp_epoch": 1795971308.4419367,
+        "query_timestamp_relative": 6.067344068,
+        "query_udp_length": null,
+        "question_wire": {
+          "labels": [
+            {
+              "hex": "0774756f69747265",
+              "label": "tuoitre",
+              "length": 7
+            },
+            {
+              "hex": "02766e",
+              "label": "vn",
+              "length": 2
+            },
+            {
+              "hex": "00",
+              "label": "",
+              "length": 0
+            }
+          ],
+          "observed_qname_hex": "0774756f6974726502766e00",
+          "observed_question_hex": "0774756f6974726502766e0000010001",
+          "qclass": 1,
+          "qclass_name": "IN",
+          "qname": "tuoitre.vn",
+          "qtype": 1,
+          "qtype_name": "A",
+          "rfc1035_qname_hex": "0774756f6974726502766e00",
+          "rfc1035_question_bytes": 16,
+          "rfc1035_question_hex": "0774756f6974726502766e0000010001",
+          "wire_matches_rfc1035": true
+        },
+        "response_counts": {
+          "ancount": 0,
+          "arcount": 16,
+          "nscount": 8,
+          "qdcount": 1
+        },
+        "response_dns_message_bytes": 520,
+        "response_flags": {
+          "aa": 0,
+          "ad": 0,
+          "cd": 0,
+          "opcode": 0,
+          "qr": 1,
+          "ra": 0,
+          "raw_hex": "0x8100",
+          "rcode": 0,
+          "rcode_name": "NOERROR",
+          "rd": 1,
+          "tc": 0,
+          "z": 0
+        },
+        "response_frame": 39,
+        "response_timestamp_epoch": 1795971308.5468724,
+        "response_timestamp_relative": 6.172279657,
+        "response_udp_length": null,
+        "rrs": [
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "vn",
+            "raw_hex": "c014000200010002a300001001630b646e732d73657276657273c014",
+            "rdata": "c.dns-servers.vn",
+            "rdlength": 16,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "vn",
+            "raw_hex": "c014000200010002a30000040161c02a",
+            "rdata": "a.dns-servers.vn",
+            "rdlength": 4,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "vn",
+            "raw_hex": "c014000200010002a30000040165c02a",
+            "rdata": "e.dns-servers.vn",
+            "rdlength": 4,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "vn",
+            "raw_hex": "c014000200010002a30000040167c02a",
+            "rdata": "g.dns-servers.vn",
+            "rdlength": 4,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "vn",
+            "raw_hex": "c014000200010002a30000040162c02a",
+            "rdata": "b.dns-servers.vn",
+            "rdlength": 4,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "vn",
+            "raw_hex": "c014000200010002a30000040164c02a",
+            "rdata": "d.dns-servers.vn",
+            "rdlength": 4,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "vn",
+            "raw_hex": "c014000200010002a30000040166c02a",
+            "rdata": "f.dns-servers.vn",
+            "rdlength": 4,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "vn",
+            "raw_hex": "c014000200010002a30000040168c02a",
+            "rdata": "h.dns-servers.vn",
+            "rdlength": 4,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "c.dns-servers.vn",
+            "raw_hex": "c028000100010002a3000004cb772669",
+            "rdata": "203.119.38.105",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "c.dns-servers.vn",
+            "raw_hex": "c028001c00010002a300001020010dc8c00000070000000000000105",
+            "rdata": "2001:dc8:c000:7::105",
+            "rdlength": 16,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 28,
+            "type_name": "AAAA"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "a.dns-servers.vn",
+            "raw_hex": "c044000100010002a3000004c2000112",
+            "rdata": "194.0.1.18",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "a.dns-servers.vn",
+            "raw_hex": "c044001c00010002a300001020010678000400000000000000000012",
+            "rdata": "2001:678:4::12",
+            "rdlength": 16,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 28,
+            "type_name": "AAAA"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "e.dns-servers.vn",
+            "raw_hex": "c054000100010002a3000004cb773c69",
+            "rdata": "203.119.60.105",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "e.dns-servers.vn",
+            "raw_hex": "c054001c00010002a300001020010dc8100000020000000000000105",
+            "rdata": "2001:dc8:1000:2::105",
+            "rdlength": 16,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 28,
+            "type_name": "AAAA"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "g.dns-servers.vn",
+            "raw_hex": "c064000100010002a3000004cc3dd873",
+            "rdata": "204.61.216.115",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "g.dns-servers.vn",
+            "raw_hex": "c064001c00010002a3000010200105000014611500ad000000000001",
+            "rdata": "2001:500:14:6115:ad::1",
+            "rdlength": 16,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 28,
+            "type_name": "AAAA"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "b.dns-servers.vn",
+            "raw_hex": "c074000100010002a3000004cb774969",
+            "rdata": "203.119.73.105",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "b.dns-servers.vn",
+            "raw_hex": "c074001c00010002a300001020010dc8000100020000000000000105",
+            "rdata": "2001:dc8:1:2::105",
+            "rdlength": 16,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 28,
+            "type_name": "AAAA"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "d.dns-servers.vn",
+            "raw_hex": "c084000100010002a3000004cb772c69",
+            "rdata": "203.119.44.105",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "d.dns-servers.vn",
+            "raw_hex": "c084001c00010002a300001020010dc8800000020000000000000105",
+            "rdata": "2001:dc8:8000:2::105",
+            "rdlength": 16,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 28,
+            "type_name": "AAAA"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "f.dns-servers.vn",
+            "raw_hex": "c094000100010002a3000004cb774469",
+            "rdata": "203.119.68.105",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "f.dns-servers.vn",
+            "raw_hex": "c094001c00010002a300001020010dc8d00000020000000000000105",
+            "rdata": "2001:dc8:d000:2::105",
+            "rdlength": 16,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 28,
+            "type_name": "AAAA"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "h.dns-servers.vn",
+            "raw_hex": "c0a4000100010002a3000004ca2f8e69",
+            "rdata": "202.47.142.105",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "h.dns-servers.vn",
+            "raw_hex": "c0a4001c00010002a300001020010dc8600000000000000000000105",
+            "rdata": "2001:dc8:6000::105",
+            "rdlength": 16,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 28,
+            "type_name": "AAAA"
+          }
+        ],
+        "rtt_ms": 104.936,
+        "server_ip": "198.41.0.4",
+        "server_port": 53,
+        "tcp_stream": 2,
+        "traffic": {
+          "handshake_frames": [
+            35,
+            36,
+            37
+          ],
+          "overhead_ratio": 0.469,
+          "packet_count": 9,
+          "session_duration_ms": 313.187,
+          "stream_frames": [
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43
+          ],
+          "total_dns_length_prefix_bytes": 4,
+          "total_dns_message_bytes": 548,
+          "total_frame_bytes": 1158,
+          "total_ip_header_bytes": 180,
+          "total_ip_plus_transport_header_bytes": 480,
+          "total_protocol_overhead_bytes": 484,
+          "total_transport_header_bytes": 300
+        },
+        "transport": "tcp",
+        "tx_id": 43383,
+        "tx_id_hex": "0xa977"
+      },
+      {
+        "client_ip": "172.25.66.57",
+        "client_port": 51414,
+        "closure": {
+          "applicable": false,
+          "events": [],
+          "frames": [],
+          "initiator": null,
+          "status": "not_applicable_udp_stateless"
+        },
+        "edns0": {
+          "legacy_512b_udp": true,
+          "query_edns0_present": false,
+          "query_edns0_udp_size": null,
+          "response_edns0_present": false,
+          "response_edns0_udp_size": null
+        },
+        "exchange_id": 9,
+        "first_to_answer_ms": 338.133,
+        "length_prefixes": {
+          "applicable": false,
+          "query_length_prefix": null,
+          "response_length_prefix": null
+        },
+        "qclass": 1,
+        "qname": "tuoitre.vn",
+        "qtype": 1,
+        "qtype_name": "A",
+        "query_counts": {
+          "ancount": 0,
+          "arcount": 0,
+          "nscount": 0,
+          "qdcount": 1
+        },
+        "query_dns_message_bytes": 28,
+        "query_flags": {
+          "aa": 0,
+          "ad": 0,
+          "cd": 0,
+          "opcode": 0,
+          "qr": 0,
+          "ra": 0,
+          "raw_hex": "0x0100",
+          "rcode": 0,
+          "rcode_name": "NOERROR",
+          "rd": 1,
+          "tc": 0,
+          "z": 0
+        },
+        "query_frame": 44,
+        "query_timestamp_epoch": 1795971309.5409214,
+        "query_timestamp_relative": 7.166328818,
+        "query_udp_length": 36,
+        "question_wire": {
+          "labels": [
+            {
+              "hex": "0774756f69747265",
+              "label": "tuoitre",
+              "length": 7
+            },
+            {
+              "hex": "02766e",
+              "label": "vn",
+              "length": 2
+            },
+            {
+              "hex": "00",
+              "label": "",
+              "length": 0
+            }
+          ],
+          "observed_qname_hex": "0774756f6974726502766e00",
+          "observed_question_hex": "0774756f6974726502766e0000010001",
+          "qclass": 1,
+          "qclass_name": "IN",
+          "qname": "tuoitre.vn",
+          "qtype": 1,
+          "qtype_name": "A",
+          "rfc1035_qname_hex": "0774756f6974726502766e00",
+          "rfc1035_question_bytes": 16,
+          "rfc1035_question_hex": "0774756f6974726502766e0000010001",
+          "wire_matches_rfc1035": true
+        },
+        "response_counts": {
+          "ancount": 0,
+          "arcount": 15,
+          "nscount": 8,
+          "qdcount": 1
+        },
+        "response_dns_message_bytes": 492,
+        "response_flags": {
+          "aa": 0,
+          "ad": 0,
+          "cd": 0,
+          "opcode": 0,
+          "qr": 1,
+          "ra": 0,
+          "raw_hex": "0x8300",
+          "rcode": 0,
+          "rcode_name": "NOERROR",
+          "rd": 1,
+          "tc": 1,
+          "z": 0
+        },
+        "response_frame": 45,
+        "response_timestamp_epoch": 1795971309.8790545,
+        "response_timestamp_relative": 7.504461887,
+        "response_udp_length": 500,
+        "rrs": [
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 45,
+            "name": "vn",
+            "raw_hex": "c014000200010002a300001001630b646e732d73657276657273c014",
+            "rdata": "c.dns-servers.vn",
+            "rdlength": 16,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 45,
+            "name": "vn",
+            "raw_hex": "c014000200010002a30000040161c02a",
+            "rdata": "a.dns-servers.vn",
+            "rdlength": 4,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 45,
+            "name": "vn",
+            "raw_hex": "c014000200010002a30000040165c02a",
+            "rdata": "e.dns-servers.vn",
+            "rdlength": 4,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 45,
+            "name": "vn",
+            "raw_hex": "c014000200010002a30000040167c02a",
+            "rdata": "g.dns-servers.vn",
+            "rdlength": 4,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 45,
+            "name": "vn",
+            "raw_hex": "c014000200010002a30000040162c02a",
+            "rdata": "b.dns-servers.vn",
+            "rdlength": 4,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 45,
+            "name": "vn",
+            "raw_hex": "c014000200010002a30000040164c02a",
+            "rdata": "d.dns-servers.vn",
+            "rdlength": 4,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 45,
+            "name": "vn",
+            "raw_hex": "c014000200010002a30000040166c02a",
+            "rdata": "f.dns-servers.vn",
+            "rdlength": 4,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 45,
+            "name": "vn",
+            "raw_hex": "c014000200010002a30000040168c02a",
+            "rdata": "h.dns-servers.vn",
+            "rdlength": 4,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 45,
+            "name": "c.dns-servers.vn",
+            "raw_hex": "c028000100010002a3000004cb772669",
+            "rdata": "203.119.38.105",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 45,
+            "name": "c.dns-servers.vn",
+            "raw_hex": "c028001c00010002a300001020010dc8c00000070000000000000105",
+            "rdata": "2001:dc8:c000:7::105",
+            "rdlength": 16,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 28,
+            "type_name": "AAAA"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 45,
+            "name": "a.dns-servers.vn",
+            "raw_hex": "c044000100010002a3000004c2000112",
+            "rdata": "194.0.1.18",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 45,
+            "name": "a.dns-servers.vn",
+            "raw_hex": "c044001c00010002a300001020010678000400000000000000000012",
+            "rdata": "2001:678:4::12",
+            "rdlength": 16,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 28,
+            "type_name": "AAAA"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 45,
+            "name": "e.dns-servers.vn",
+            "raw_hex": "c054000100010002a3000004cb773c69",
+            "rdata": "203.119.60.105",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 45,
+            "name": "e.dns-servers.vn",
+            "raw_hex": "c054001c00010002a300001020010dc8100000020000000000000105",
+            "rdata": "2001:dc8:1000:2::105",
+            "rdlength": 16,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 28,
+            "type_name": "AAAA"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 45,
+            "name": "g.dns-servers.vn",
+            "raw_hex": "c064000100010002a3000004cc3dd873",
+            "rdata": "204.61.216.115",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 45,
+            "name": "g.dns-servers.vn",
+            "raw_hex": "c064001c00010002a3000010200105000014611500ad000000000001",
+            "rdata": "2001:500:14:6115:ad::1",
+            "rdlength": 16,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 28,
+            "type_name": "AAAA"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 45,
+            "name": "b.dns-servers.vn",
+            "raw_hex": "c074000100010002a3000004cb774969",
+            "rdata": "203.119.73.105",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 45,
+            "name": "b.dns-servers.vn",
+            "raw_hex": "c074001c00010002a300001020010dc8000100020000000000000105",
+            "rdata": "2001:dc8:1:2::105",
+            "rdlength": 16,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 28,
+            "type_name": "AAAA"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 45,
+            "name": "d.dns-servers.vn",
+            "raw_hex": "c084000100010002a3000004cb772c69",
+            "rdata": "203.119.44.105",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 45,
+            "name": "d.dns-servers.vn",
+            "raw_hex": "c084001c00010002a300001020010dc8800000020000000000000105",
+            "rdata": "2001:dc8:8000:2::105",
+            "rdlength": 16,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 28,
+            "type_name": "AAAA"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 45,
+            "name": "f.dns-servers.vn",
+            "raw_hex": "c094000100010002a3000004cb774469",
+            "rdata": "203.119.68.105",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 45,
+            "name": "f.dns-servers.vn",
+            "raw_hex": "c094001c00010002a300001020010dc8d00000020000000000000105",
+            "rdata": "2001:dc8:d000:2::105",
+            "rdlength": 16,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 28,
+            "type_name": "AAAA"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 45,
+            "name": "h.dns-servers.vn",
+            "raw_hex": "c0a4000100010002a3000004ca2f8e69",
+            "rdata": "202.47.142.105",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          }
+        ],
+        "rtt_ms": 338.133,
+        "server_ip": "198.41.0.4",
+        "server_port": 53,
+        "tcp_stream": null,
+        "traffic": {
+          "handshake_frames": [],
+          "overhead_ratio": 0.0972,
+          "packet_count": 2,
+          "session_duration_ms": 338.133,
+          "stream_frames": [
+            44,
+            45
+          ],
+          "total_dns_length_prefix_bytes": 0,
+          "total_dns_message_bytes": 520,
+          "total_frame_bytes": 604,
+          "total_ip_header_bytes": 40,
+          "total_ip_plus_transport_header_bytes": 56,
+          "total_protocol_overhead_bytes": 56,
+          "total_transport_header_bytes": 16
+        },
+        "transport": "udp",
+        "tx_id": 18999,
+        "tx_id_hex": "0x4a37"
+      },
+      {
+        "client_ip": "172.25.66.57",
+        "client_port": 41285,
+        "closure": {
+          "applicable": true,
+          "events": [
+            {
+              "ack": true,
+              "direction": "client_to_server",
+              "fin": true,
+              "frame_number": 52,
+              "rst": false,
+              "time_epoch": 1795971310.11144
+            },
+            {
+              "ack": true,
+              "direction": "server_to_client",
+              "fin": true,
+              "frame_number": 53,
+              "rst": false,
+              "time_epoch": 1795971310.2175343
+            },
+            {
+              "ack": true,
+              "direction": "client_to_server",
+              "fin": false,
+              "frame_number": 54,
+              "rst": false,
+              "time_epoch": 1795971310.217578
+            }
+          ],
+          "frames": [
+            52,
+            53,
+            54
+          ],
+          "initiator": "client",
+          "status": "graceful_fin_complete"
+        },
+        "edns0": {
+          "legacy_512b_udp": false,
+          "query_edns0_present": false,
+          "query_edns0_udp_size": null,
+          "response_edns0_present": false,
+          "response_edns0_udp_size": null
+        },
+        "exchange_id": 10,
+        "first_to_answer_ms": 231.283,
+        "length_prefixes": {
+          "applicable": true,
+          "query_length_prefix": 28,
+          "response_length_prefix": 520
+        },
+        "qclass": 1,
+        "qname": "tuoitre.vn",
+        "qtype": 1,
+        "qtype_name": "A",
+        "query_counts": {
+          "ancount": 0,
+          "arcount": 0,
+          "nscount": 0,
+          "qdcount": 1
+        },
+        "query_dns_message_bytes": 28,
+        "query_flags": {
+          "aa": 0,
+          "ad": 0,
+          "cd": 0,
+          "opcode": 0,
+          "qr": 0,
+          "ra": 0,
+          "raw_hex": "0x0100",
+          "rcode": 0,
+          "rcode_name": "NOERROR",
+          "rd": 1,
+          "tc": 0,
+          "z": 0
+        },
+        "query_frame": 49,
+        "query_timestamp_epoch": 1795971310.0021136,
+        "query_timestamp_relative": 7.627521038,
+        "query_udp_length": null,
+        "question_wire": {
+          "labels": [
+            {
+              "hex": "0774756f69747265",
+              "label": "tuoitre",
+              "length": 7
+            },
+            {
+              "hex": "02766e",
+              "label": "vn",
+              "length": 2
+            },
+            {
+              "hex": "00",
+              "label": "",
+              "length": 0
+            }
+          ],
+          "observed_qname_hex": "0774756f6974726502766e00",
+          "observed_question_hex": "0774756f6974726502766e0000010001",
+          "qclass": 1,
+          "qclass_name": "IN",
+          "qname": "tuoitre.vn",
+          "qtype": 1,
+          "qtype_name": "A",
+          "rfc1035_qname_hex": "0774756f6974726502766e00",
+          "rfc1035_question_bytes": 16,
+          "rfc1035_question_hex": "0774756f6974726502766e0000010001",
+          "wire_matches_rfc1035": true
+        },
+        "response_counts": {
+          "ancount": 0,
+          "arcount": 16,
+          "nscount": 8,
+          "qdcount": 1
+        },
+        "response_dns_message_bytes": 520,
+        "response_flags": {
+          "aa": 0,
+          "ad": 0,
+          "cd": 0,
+          "opcode": 0,
+          "qr": 1,
+          "ra": 0,
+          "raw_hex": "0x8100",
+          "rcode": 0,
+          "rcode_name": "NOERROR",
+          "rd": 1,
+          "tc": 0,
+          "z": 0
+        },
+        "response_frame": 50,
+        "response_timestamp_epoch": 1795971310.110705,
+        "response_timestamp_relative": 7.73611231,
+        "response_udp_length": null,
+        "rrs": [
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 50,
+            "name": "vn",
+            "raw_hex": "c014000200010002a300001001630b646e732d73657276657273c014",
+            "rdata": "c.dns-servers.vn",
+            "rdlength": 16,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 50,
+            "name": "vn",
+            "raw_hex": "c014000200010002a30000040161c02a",
+            "rdata": "a.dns-servers.vn",
+            "rdlength": 4,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 50,
+            "name": "vn",
+            "raw_hex": "c014000200010002a30000040165c02a",
+            "rdata": "e.dns-servers.vn",
+            "rdlength": 4,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 50,
+            "name": "vn",
+            "raw_hex": "c014000200010002a30000040167c02a",
+            "rdata": "g.dns-servers.vn",
+            "rdlength": 4,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 50,
+            "name": "vn",
+            "raw_hex": "c014000200010002a30000040162c02a",
+            "rdata": "b.dns-servers.vn",
+            "rdlength": 4,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 50,
+            "name": "vn",
+            "raw_hex": "c014000200010002a30000040164c02a",
+            "rdata": "d.dns-servers.vn",
+            "rdlength": 4,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 50,
+            "name": "vn",
+            "raw_hex": "c014000200010002a30000040166c02a",
+            "rdata": "f.dns-servers.vn",
+            "rdlength": 4,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 50,
+            "name": "vn",
+            "raw_hex": "c014000200010002a30000040168c02a",
+            "rdata": "h.dns-servers.vn",
+            "rdlength": 4,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 50,
+            "name": "c.dns-servers.vn",
+            "raw_hex": "c028000100010002a3000004cb772669",
+            "rdata": "203.119.38.105",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 50,
+            "name": "c.dns-servers.vn",
+            "raw_hex": "c028001c00010002a300001020010dc8c00000070000000000000105",
+            "rdata": "2001:dc8:c000:7::105",
+            "rdlength": 16,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 28,
+            "type_name": "AAAA"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 50,
+            "name": "a.dns-servers.vn",
+            "raw_hex": "c044000100010002a3000004c2000112",
+            "rdata": "194.0.1.18",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 50,
+            "name": "a.dns-servers.vn",
+            "raw_hex": "c044001c00010002a300001020010678000400000000000000000012",
+            "rdata": "2001:678:4::12",
+            "rdlength": 16,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 28,
+            "type_name": "AAAA"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 50,
+            "name": "e.dns-servers.vn",
+            "raw_hex": "c054000100010002a3000004cb773c69",
+            "rdata": "203.119.60.105",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 50,
+            "name": "e.dns-servers.vn",
+            "raw_hex": "c054001c00010002a300001020010dc8100000020000000000000105",
+            "rdata": "2001:dc8:1000:2::105",
+            "rdlength": 16,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 28,
+            "type_name": "AAAA"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 50,
+            "name": "g.dns-servers.vn",
+            "raw_hex": "c064000100010002a3000004cc3dd873",
+            "rdata": "204.61.216.115",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 50,
+            "name": "g.dns-servers.vn",
+            "raw_hex": "c064001c00010002a3000010200105000014611500ad000000000001",
+            "rdata": "2001:500:14:6115:ad::1",
+            "rdlength": 16,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 28,
+            "type_name": "AAAA"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 50,
+            "name": "b.dns-servers.vn",
+            "raw_hex": "c074000100010002a3000004cb774969",
+            "rdata": "203.119.73.105",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 50,
+            "name": "b.dns-servers.vn",
+            "raw_hex": "c074001c00010002a300001020010dc8000100020000000000000105",
+            "rdata": "2001:dc8:1:2::105",
+            "rdlength": 16,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 28,
+            "type_name": "AAAA"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 50,
+            "name": "d.dns-servers.vn",
+            "raw_hex": "c084000100010002a3000004cb772c69",
+            "rdata": "203.119.44.105",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 50,
+            "name": "d.dns-servers.vn",
+            "raw_hex": "c084001c00010002a300001020010dc8800000020000000000000105",
+            "rdata": "2001:dc8:8000:2::105",
+            "rdlength": 16,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 28,
+            "type_name": "AAAA"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 50,
+            "name": "f.dns-servers.vn",
+            "raw_hex": "c094000100010002a3000004cb774469",
+            "rdata": "203.119.68.105",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 50,
+            "name": "f.dns-servers.vn",
+            "raw_hex": "c094001c00010002a300001020010dc8d00000020000000000000105",
+            "rdata": "2001:dc8:d000:2::105",
+            "rdlength": 16,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 28,
+            "type_name": "AAAA"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 50,
+            "name": "h.dns-servers.vn",
+            "raw_hex": "c0a4000100010002a3000004ca2f8e69",
+            "rdata": "202.47.142.105",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 50,
+            "name": "h.dns-servers.vn",
+            "raw_hex": "c0a4001c00010002a300001020010dc8600000000000000000000105",
+            "rdata": "2001:dc8:6000::105",
+            "rdlength": 16,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 28,
+            "type_name": "AAAA"
+          }
+        ],
+        "rtt_ms": 108.591,
+        "server_ip": "198.41.0.4",
+        "server_port": 53,
+        "tcp_stream": 3,
+        "traffic": {
+          "handshake_frames": [
+            46,
+            47,
+            48
+          ],
+          "overhead_ratio": 0.469,
+          "packet_count": 9,
+          "session_duration_ms": 338.156,
+          "stream_frames": [
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54
+          ],
+          "total_dns_length_prefix_bytes": 4,
+          "total_dns_message_bytes": 548,
+          "total_frame_bytes": 1158,
+          "total_ip_header_bytes": 180,
+          "total_ip_plus_transport_header_bytes": 480,
+          "total_protocol_overhead_bytes": 484,
+          "total_transport_header_bytes": 300
+        },
+        "transport": "tcp",
+        "tx_id": 6520,
+        "tx_id_hex": "0x1978"
+      }
+    ],
+    "rr_count": 116,
+    "summary": {
+      "ignored_quoted_dns_frames": [],
+      "observed_root_ips": {
+        "198.41.0.4": [
+          32
+        ]
+      },
+      "target_qname": "tuoitre.vn",
+      "tcp_exchanges": 4,
+      "total_exchanges": 10,
+      "total_outer_dns_messages": 20,
+      "udp_exchanges": 6
+    },
+    "three_exchanges": {
+      "comparison": [
+        {
+          "client_port": 49055,
+          "closure_status": "not_applicable_udp_stateless",
+          "exchange_id": 1,
+          "first_to_answer_ms": 54.569,
+          "overhead_ratio": 0.35,
+          "packet_count": 2,
+          "qname": "tuoitre.vn",
+          "query_frame": 1,
+          "response_frame": 2,
+          "role": "udp_recursive_resolver",
+          "rtt_ms": 54.569,
+          "server_ip": "8.8.8.8",
+          "server_port": 53,
+          "session_duration_ms": 54.569,
+          "total_dns_length_prefix_bytes": 0,
+          "total_dns_message_bytes": 104,
+          "total_frame_bytes": 188,
+          "total_ip_header_bytes": 40,
+          "total_ip_plus_transport_header_bytes": 56,
+          "total_protocol_overhead_bytes": 56,
+          "total_transport_header_bytes": 16,
+          "transport": "udp",
+          "tx_id_hex": "0x9358"
+        },
+        {
+          "client_port": 38263,
+          "closure_status": "graceful_fin_complete",
+          "exchange_id": 3,
+          "first_to_answer_ms": 107.52,
+          "overhead_ratio": 0.8385,
+          "packet_count": 10,
+          "qname": "tuoitre.vn",
+          "query_frame": 12,
+          "response_frame": 14,
+          "role": "tcp_recursive_resolver",
+          "rtt_ms": 57.104,
+          "server_ip": "8.8.8.8",
+          "server_port": 53,
+          "session_duration_ms": 156.572,
+          "total_dns_length_prefix_bytes": 4,
+          "total_dns_message_bytes": 104,
+          "total_frame_bytes": 784,
+          "total_ip_header_bytes": 200,
+          "total_ip_plus_transport_header_bytes": 536,
+          "total_protocol_overhead_bytes": 540,
+          "total_transport_header_bytes": 336,
+          "transport": "tcp",
+          "tx_id_hex": "0x595e"
+        },
+        {
+          "client_port": 48849,
+          "closure_status": "not_applicable_udp_stateless",
+          "exchange_id": 7,
+          "first_to_answer_ms": 101.12,
+          "overhead_ratio": 0.0972,
+          "packet_count": 2,
+          "qname": "tuoitre.vn",
+          "query_frame": 33,
+          "response_frame": 34,
+          "role": "root_server_iterative",
+          "rtt_ms": 101.12,
+          "server_ip": "198.41.0.4",
+          "server_port": 53,
+          "session_duration_ms": 101.12,
+          "total_dns_length_prefix_bytes": 0,
+          "total_dns_message_bytes": 520,
+          "total_frame_bytes": 604,
+          "total_ip_header_bytes": 40,
+          "total_ip_plus_transport_header_bytes": 56,
+          "total_protocol_overhead_bytes": 56,
+          "total_transport_header_bytes": 16,
+          "transport": "udp",
+          "tx_id_hex": "0x188a"
+        }
+      ],
+      "deltas": {
+        "tcp_minus_udp_frame_bytes": 596,
+        "tcp_minus_udp_header_bytes": 480,
+        "tcp_minus_udp_overhead_bytes": 484,
+        "tcp_minus_udp_packets": 8
+      },
+      "matched_exchange_count": 8,
+      "root_server_primary": {
+        "client_ip": "172.25.66.57",
+        "client_port": 48849,
+        "closure": {
+          "applicable": false,
+          "events": [],
+          "frames": [],
+          "initiator": null,
+          "status": "not_applicable_udp_stateless"
+        },
+        "edns0": {
+          "legacy_512b_udp": true,
+          "query_edns0_present": false,
+          "query_edns0_udp_size": null,
+          "response_edns0_present": false,
+          "response_edns0_udp_size": null
+        },
+        "exchange_id": 7,
+        "first_to_answer_ms": 101.12,
+        "length_prefixes": {
+          "applicable": false,
+          "query_length_prefix": null,
+          "response_length_prefix": null
+        },
+        "qclass": 1,
+        "qname": "tuoitre.vn",
+        "qtype": 1,
+        "qtype_name": "A",
+        "query_counts": {
+          "ancount": 0,
+          "arcount": 0,
+          "nscount": 0,
+          "qdcount": 1
+        },
+        "query_dns_message_bytes": 28,
+        "query_flags": {
+          "aa": 0,
+          "ad": 0,
+          "cd": 0,
+          "opcode": 0,
+          "qr": 0,
+          "ra": 0,
+          "raw_hex": "0x0100",
+          "rcode": 0,
+          "rcode_name": "NOERROR",
+          "rd": 1,
+          "tc": 0,
+          "z": 0
+        },
+        "query_frame": 33,
+        "query_timestamp_epoch": 1795971308.2384155,
+        "query_timestamp_relative": 5.863822936,
+        "query_udp_length": 36,
+        "question_wire": {
+          "labels": [
+            {
+              "hex": "0774756f69747265",
+              "label": "tuoitre",
+              "length": 7
+            },
+            {
+              "hex": "02766e",
+              "label": "vn",
+              "length": 2
+            },
+            {
+              "hex": "00",
+              "label": "",
+              "length": 0
+            }
+          ],
+          "observed_qname_hex": "0774756f6974726502766e00",
+          "observed_question_hex": "0774756f6974726502766e0000010001",
+          "qclass": 1,
+          "qclass_name": "IN",
+          "qname": "tuoitre.vn",
+          "qtype": 1,
+          "qtype_name": "A",
+          "rfc1035_qname_hex": "0774756f6974726502766e00",
+          "rfc1035_question_bytes": 16,
+          "rfc1035_question_hex": "0774756f6974726502766e0000010001",
+          "wire_matches_rfc1035": true
+        },
+        "response_counts": {
+          "ancount": 0,
+          "arcount": 15,
+          "nscount": 8,
+          "qdcount": 1
+        },
+        "response_dns_message_bytes": 492,
+        "response_flags": {
+          "aa": 0,
+          "ad": 0,
+          "cd": 0,
+          "opcode": 0,
+          "qr": 1,
+          "ra": 0,
+          "raw_hex": "0x8300",
+          "rcode": 0,
+          "rcode_name": "NOERROR",
+          "rd": 1,
+          "tc": 1,
+          "z": 0
+        },
+        "response_frame": 34,
+        "response_timestamp_epoch": 1795971308.339535,
+        "response_timestamp_relative": 5.964942266,
+        "response_udp_length": 500,
+        "rrs": [
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 34,
+            "name": "vn",
+            "raw_hex": "c014000200010002a300001001630b646e732d73657276657273c014",
+            "rdata": "c.dns-servers.vn",
+            "rdlength": 16,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 34,
+            "name": "vn",
+            "raw_hex": "c014000200010002a30000040161c02a",
+            "rdata": "a.dns-servers.vn",
+            "rdlength": 4,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 34,
+            "name": "vn",
+            "raw_hex": "c014000200010002a30000040165c02a",
+            "rdata": "e.dns-servers.vn",
+            "rdlength": 4,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 34,
+            "name": "vn",
+            "raw_hex": "c014000200010002a30000040167c02a",
+            "rdata": "g.dns-servers.vn",
+            "rdlength": 4,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 34,
+            "name": "vn",
+            "raw_hex": "c014000200010002a30000040162c02a",
+            "rdata": "b.dns-servers.vn",
+            "rdlength": 4,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 34,
+            "name": "vn",
+            "raw_hex": "c014000200010002a30000040164c02a",
+            "rdata": "d.dns-servers.vn",
+            "rdlength": 4,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 34,
+            "name": "vn",
+            "raw_hex": "c014000200010002a30000040166c02a",
+            "rdata": "f.dns-servers.vn",
+            "rdlength": 4,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 34,
+            "name": "vn",
+            "raw_hex": "c014000200010002a30000040168c02a",
+            "rdata": "h.dns-servers.vn",
+            "rdlength": 4,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 34,
+            "name": "c.dns-servers.vn",
+            "raw_hex": "c028000100010002a3000004cb772669",
+            "rdata": "203.119.38.105",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 34,
+            "name": "c.dns-servers.vn",
+            "raw_hex": "c028001c00010002a300001020010dc8c00000070000000000000105",
+            "rdata": "2001:dc8:c000:7::105",
+            "rdlength": 16,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 28,
+            "type_name": "AAAA"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 34,
+            "name": "a.dns-servers.vn",
+            "raw_hex": "c044000100010002a3000004c2000112",
+            "rdata": "194.0.1.18",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 34,
+            "name": "a.dns-servers.vn",
+            "raw_hex": "c044001c00010002a300001020010678000400000000000000000012",
+            "rdata": "2001:678:4::12",
+            "rdlength": 16,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 28,
+            "type_name": "AAAA"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 34,
+            "name": "e.dns-servers.vn",
+            "raw_hex": "c054000100010002a3000004cb773c69",
+            "rdata": "203.119.60.105",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 34,
+            "name": "e.dns-servers.vn",
+            "raw_hex": "c054001c00010002a300001020010dc8100000020000000000000105",
+            "rdata": "2001:dc8:1000:2::105",
+            "rdlength": 16,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 28,
+            "type_name": "AAAA"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 34,
+            "name": "g.dns-servers.vn",
+            "raw_hex": "c064000100010002a3000004cc3dd873",
+            "rdata": "204.61.216.115",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 34,
+            "name": "g.dns-servers.vn",
+            "raw_hex": "c064001c00010002a3000010200105000014611500ad000000000001",
+            "rdata": "2001:500:14:6115:ad::1",
+            "rdlength": 16,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 28,
+            "type_name": "AAAA"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 34,
+            "name": "b.dns-servers.vn",
+            "raw_hex": "c074000100010002a3000004cb774969",
+            "rdata": "203.119.73.105",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 34,
+            "name": "b.dns-servers.vn",
+            "raw_hex": "c074001c00010002a300001020010dc8000100020000000000000105",
+            "rdata": "2001:dc8:1:2::105",
+            "rdlength": 16,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 28,
+            "type_name": "AAAA"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 34,
+            "name": "d.dns-servers.vn",
+            "raw_hex": "c084000100010002a3000004cb772c69",
+            "rdata": "203.119.44.105",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 34,
+            "name": "d.dns-servers.vn",
+            "raw_hex": "c084001c00010002a300001020010dc8800000020000000000000105",
+            "rdata": "2001:dc8:8000:2::105",
+            "rdlength": 16,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 28,
+            "type_name": "AAAA"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 34,
+            "name": "f.dns-servers.vn",
+            "raw_hex": "c094000100010002a3000004cb774469",
+            "rdata": "203.119.68.105",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 34,
+            "name": "f.dns-servers.vn",
+            "raw_hex": "c094001c00010002a300001020010dc8d00000020000000000000105",
+            "rdata": "2001:dc8:d000:2::105",
+            "rdlength": 16,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 28,
+            "type_name": "AAAA"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 34,
+            "name": "h.dns-servers.vn",
+            "raw_hex": "c0a4000100010002a3000004ca2f8e69",
+            "rdata": "202.47.142.105",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          }
+        ],
+        "rtt_ms": 101.12,
+        "server_ip": "198.41.0.4",
+        "server_port": 53,
+        "tcp_stream": null,
+        "traffic": {
+          "handshake_frames": [],
+          "overhead_ratio": 0.0972,
+          "packet_count": 2,
+          "session_duration_ms": 101.12,
+          "stream_frames": [
+            33,
+            34
+          ],
+          "total_dns_length_prefix_bytes": 0,
+          "total_dns_message_bytes": 520,
+          "total_frame_bytes": 604,
+          "total_ip_header_bytes": 40,
+          "total_ip_plus_transport_header_bytes": 56,
+          "total_protocol_overhead_bytes": 56,
+          "total_transport_header_bytes": 16
+        },
+        "transport": "udp",
+        "tx_id": 6282,
+        "tx_id_hex": "0x188a"
+      },
+      "root_server_repeat_debug": {
+        "client_ip": "172.25.66.57",
+        "client_port": 39883,
+        "closure": {
+          "applicable": true,
+          "events": [
+            {
+              "ack": true,
+              "direction": "client_to_server",
+              "fin": true,
+              "frame_number": 41,
+              "rst": false,
+              "time_epoch": 1795971308.5472126
+            },
+            {
+              "ack": true,
+              "direction": "server_to_client",
+              "fin": true,
+              "frame_number": 42,
+              "rst": false,
+              "time_epoch": 1795971308.6530542
+            },
+            {
+              "ack": true,
+              "direction": "client_to_server",
+              "fin": false,
+              "frame_number": 43,
+              "rst": false,
+              "time_epoch": 1795971308.6530995
+            }
+          ],
+          "frames": [
+            41,
+            42,
+            43
+          ],
+          "initiator": "client",
+          "status": "graceful_fin_complete"
+        },
+        "edns0": {
+          "legacy_512b_udp": false,
+          "query_edns0_present": false,
+          "query_edns0_udp_size": null,
+          "response_edns0_present": false,
+          "response_edns0_udp_size": null
+        },
+        "exchange_id": 8,
+        "first_to_answer_ms": 206.959,
+        "length_prefixes": {
+          "applicable": true,
+          "query_length_prefix": 28,
+          "response_length_prefix": 520
+        },
+        "qclass": 1,
+        "qname": "tuoitre.vn",
+        "qtype": 1,
+        "qtype_name": "A",
+        "query_counts": {
+          "ancount": 0,
+          "arcount": 0,
+          "nscount": 0,
+          "qdcount": 1
+        },
+        "query_dns_message_bytes": 28,
+        "query_flags": {
+          "aa": 0,
+          "ad": 0,
+          "cd": 0,
+          "opcode": 0,
+          "qr": 0,
+          "ra": 0,
+          "raw_hex": "0x0100",
+          "rcode": 0,
+          "rcode_name": "NOERROR",
+          "rd": 1,
+          "tc": 0,
+          "z": 0
+        },
+        "query_frame": 38,
+        "query_timestamp_epoch": 1795971308.4419367,
+        "query_timestamp_relative": 6.067344068,
+        "query_udp_length": null,
+        "question_wire": {
+          "labels": [
+            {
+              "hex": "0774756f69747265",
+              "label": "tuoitre",
+              "length": 7
+            },
+            {
+              "hex": "02766e",
+              "label": "vn",
+              "length": 2
+            },
+            {
+              "hex": "00",
+              "label": "",
+              "length": 0
+            }
+          ],
+          "observed_qname_hex": "0774756f6974726502766e00",
+          "observed_question_hex": "0774756f6974726502766e0000010001",
+          "qclass": 1,
+          "qclass_name": "IN",
+          "qname": "tuoitre.vn",
+          "qtype": 1,
+          "qtype_name": "A",
+          "rfc1035_qname_hex": "0774756f6974726502766e00",
+          "rfc1035_question_bytes": 16,
+          "rfc1035_question_hex": "0774756f6974726502766e0000010001",
+          "wire_matches_rfc1035": true
+        },
+        "response_counts": {
+          "ancount": 0,
+          "arcount": 16,
+          "nscount": 8,
+          "qdcount": 1
+        },
+        "response_dns_message_bytes": 520,
+        "response_flags": {
+          "aa": 0,
+          "ad": 0,
+          "cd": 0,
+          "opcode": 0,
+          "qr": 1,
+          "ra": 0,
+          "raw_hex": "0x8100",
+          "rcode": 0,
+          "rcode_name": "NOERROR",
+          "rd": 1,
+          "tc": 0,
+          "z": 0
+        },
+        "response_frame": 39,
+        "response_timestamp_epoch": 1795971308.5468724,
+        "response_timestamp_relative": 6.172279657,
+        "response_udp_length": null,
+        "rrs": [
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "vn",
+            "raw_hex": "c014000200010002a300001001630b646e732d73657276657273c014",
+            "rdata": "c.dns-servers.vn",
+            "rdlength": 16,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "vn",
+            "raw_hex": "c014000200010002a30000040161c02a",
+            "rdata": "a.dns-servers.vn",
+            "rdlength": 4,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "vn",
+            "raw_hex": "c014000200010002a30000040165c02a",
+            "rdata": "e.dns-servers.vn",
+            "rdlength": 4,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "vn",
+            "raw_hex": "c014000200010002a30000040167c02a",
+            "rdata": "g.dns-servers.vn",
+            "rdlength": 4,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "vn",
+            "raw_hex": "c014000200010002a30000040162c02a",
+            "rdata": "b.dns-servers.vn",
+            "rdlength": 4,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "vn",
+            "raw_hex": "c014000200010002a30000040164c02a",
+            "rdata": "d.dns-servers.vn",
+            "rdlength": 4,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "vn",
+            "raw_hex": "c014000200010002a30000040166c02a",
+            "rdata": "f.dns-servers.vn",
+            "rdlength": 4,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "vn",
+            "raw_hex": "c014000200010002a30000040168c02a",
+            "rdata": "h.dns-servers.vn",
+            "rdlength": 4,
+            "section": "authority",
+            "ttl": 172800,
+            "type_code": 2,
+            "type_name": "NS"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "c.dns-servers.vn",
+            "raw_hex": "c028000100010002a3000004cb772669",
+            "rdata": "203.119.38.105",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "c.dns-servers.vn",
+            "raw_hex": "c028001c00010002a300001020010dc8c00000070000000000000105",
+            "rdata": "2001:dc8:c000:7::105",
+            "rdlength": 16,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 28,
+            "type_name": "AAAA"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "a.dns-servers.vn",
+            "raw_hex": "c044000100010002a3000004c2000112",
+            "rdata": "194.0.1.18",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "a.dns-servers.vn",
+            "raw_hex": "c044001c00010002a300001020010678000400000000000000000012",
+            "rdata": "2001:678:4::12",
+            "rdlength": 16,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 28,
+            "type_name": "AAAA"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "e.dns-servers.vn",
+            "raw_hex": "c054000100010002a3000004cb773c69",
+            "rdata": "203.119.60.105",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "e.dns-servers.vn",
+            "raw_hex": "c054001c00010002a300001020010dc8100000020000000000000105",
+            "rdata": "2001:dc8:1000:2::105",
+            "rdlength": 16,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 28,
+            "type_name": "AAAA"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "g.dns-servers.vn",
+            "raw_hex": "c064000100010002a3000004cc3dd873",
+            "rdata": "204.61.216.115",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "g.dns-servers.vn",
+            "raw_hex": "c064001c00010002a3000010200105000014611500ad000000000001",
+            "rdata": "2001:500:14:6115:ad::1",
+            "rdlength": 16,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 28,
+            "type_name": "AAAA"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "b.dns-servers.vn",
+            "raw_hex": "c074000100010002a3000004cb774969",
+            "rdata": "203.119.73.105",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "b.dns-servers.vn",
+            "raw_hex": "c074001c00010002a300001020010dc8000100020000000000000105",
+            "rdata": "2001:dc8:1:2::105",
+            "rdlength": 16,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 28,
+            "type_name": "AAAA"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "d.dns-servers.vn",
+            "raw_hex": "c084000100010002a3000004cb772c69",
+            "rdata": "203.119.44.105",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "d.dns-servers.vn",
+            "raw_hex": "c084001c00010002a300001020010dc8800000020000000000000105",
+            "rdata": "2001:dc8:8000:2::105",
+            "rdlength": 16,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 28,
+            "type_name": "AAAA"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "f.dns-servers.vn",
+            "raw_hex": "c094000100010002a3000004cb774469",
+            "rdata": "203.119.68.105",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "f.dns-servers.vn",
+            "raw_hex": "c094001c00010002a300001020010dc8d00000020000000000000105",
+            "rdata": "2001:dc8:d000:2::105",
+            "rdlength": 16,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 28,
+            "type_name": "AAAA"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "h.dns-servers.vn",
+            "raw_hex": "c0a4000100010002a3000004ca2f8e69",
+            "rdata": "202.47.142.105",
+            "rdlength": 4,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 39,
+            "name": "h.dns-servers.vn",
+            "raw_hex": "c0a4001c00010002a300001020010dc8600000000000000000000105",
+            "rdata": "2001:dc8:6000::105",
+            "rdlength": 16,
+            "section": "additional",
+            "ttl": 172800,
+            "type_code": 28,
+            "type_name": "AAAA"
+          }
+        ],
+        "rtt_ms": 104.936,
+        "server_ip": "198.41.0.4",
+        "server_port": 53,
+        "tcp_stream": 2,
+        "traffic": {
+          "handshake_frames": [
+            35,
+            36,
+            37
+          ],
+          "overhead_ratio": 0.469,
+          "packet_count": 9,
+          "session_duration_ms": 313.187,
+          "stream_frames": [
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43
+          ],
+          "total_dns_length_prefix_bytes": 4,
+          "total_dns_message_bytes": 548,
+          "total_frame_bytes": 1158,
+          "total_ip_header_bytes": 180,
+          "total_ip_plus_transport_header_bytes": 480,
+          "total_protocol_overhead_bytes": 484,
+          "total_transport_header_bytes": 300
+        },
+        "transport": "tcp",
+        "tx_id": 43383,
+        "tx_id_hex": "0xa977"
+      },
+      "target_qname": "tuoitre.vn",
+      "tcp_recursive_resolver": {
+        "client_ip": "172.25.66.57",
+        "client_port": 38263,
+        "closure": {
+          "applicable": true,
+          "events": [
+            {
+              "ack": true,
+              "direction": "client_to_server",
+              "fin": true,
+              "frame_number": 17,
+              "rst": false,
+              "time_epoch": 1795971303.7858381
+            },
+            {
+              "ack": true,
+              "direction": "server_to_client",
+              "fin": true,
+              "frame_number": 19,
+              "rst": false,
+              "time_epoch": 1795971303.8344414
+            },
+            {
+              "ack": true,
+              "direction": "client_to_server",
+              "fin": false,
+              "frame_number": 21,
+              "rst": false,
+              "time_epoch": 1795971303.8344681
+            }
+          ],
+          "frames": [
+            17,
+            19,
+            21
+          ],
+          "initiator": "client",
+          "status": "graceful_fin_complete"
+        },
+        "edns0": {
+          "legacy_512b_udp": false,
+          "query_edns0_present": false,
+          "query_edns0_udp_size": null,
+          "response_edns0_present": false,
+          "response_edns0_udp_size": null
+        },
+        "exchange_id": 3,
+        "first_to_answer_ms": 107.52,
+        "length_prefixes": {
+          "applicable": true,
+          "query_length_prefix": 28,
+          "response_length_prefix": 76
+        },
+        "qclass": 1,
+        "qname": "tuoitre.vn",
+        "qtype": 1,
+        "qtype_name": "A",
+        "query_counts": {
+          "ancount": 0,
+          "arcount": 0,
+          "nscount": 0,
+          "qdcount": 1
+        },
+        "query_dns_message_bytes": 28,
+        "query_flags": {
+          "aa": 0,
+          "ad": 0,
+          "cd": 0,
+          "opcode": 0,
+          "qr": 0,
+          "ra": 0,
+          "raw_hex": "0x0100",
+          "rcode": 0,
+          "rcode_name": "NOERROR",
+          "rd": 1,
+          "tc": 0,
+          "z": 0
+        },
+        "query_frame": 12,
+        "query_timestamp_epoch": 1795971303.7283118,
+        "query_timestamp_relative": 1.353719035,
+        "query_udp_length": null,
+        "question_wire": {
+          "labels": [
+            {
+              "hex": "0774756f69747265",
+              "label": "tuoitre",
+              "length": 7
+            },
+            {
+              "hex": "02766e",
+              "label": "vn",
+              "length": 2
+            },
+            {
+              "hex": "00",
+              "label": "",
+              "length": 0
+            }
+          ],
+          "observed_qname_hex": "0774756f6974726502766e00",
+          "observed_question_hex": "0774756f6974726502766e0000010001",
+          "qclass": 1,
+          "qclass_name": "IN",
+          "qname": "tuoitre.vn",
+          "qtype": 1,
+          "qtype_name": "A",
+          "rfc1035_qname_hex": "0774756f6974726502766e00",
+          "rfc1035_question_bytes": 16,
+          "rfc1035_question_hex": "0774756f6974726502766e0000010001",
+          "wire_matches_rfc1035": true
+        },
+        "response_counts": {
+          "ancount": 3,
+          "arcount": 0,
+          "nscount": 0,
+          "qdcount": 1
+        },
+        "response_dns_message_bytes": 76,
+        "response_flags": {
+          "aa": 0,
+          "ad": 0,
+          "cd": 0,
+          "opcode": 0,
+          "qr": 1,
+          "ra": 1,
+          "raw_hex": "0x8180",
+          "rcode": 0,
+          "rcode_name": "NOERROR",
+          "rd": 1,
+          "tc": 0,
+          "z": 0
+        },
+        "response_frame": 14,
+        "response_timestamp_epoch": 1795971303.7854156,
+        "response_timestamp_relative": 1.410822994,
+        "response_udp_length": null,
+        "rrs": [
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 14,
+            "name": "tuoitre.vn",
+            "raw_hex": "c00c000100010000012c00040ee1c793",
+            "rdata": "14.225.199.147",
+            "rdlength": 4,
+            "section": "answer",
+            "ttl": 300,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 14,
+            "name": "tuoitre.vn",
+            "raw_hex": "c00c000100010000012c00040ee10a18",
+            "rdata": "14.225.10.24",
+            "rdlength": 4,
+            "section": "answer",
+            "ttl": 300,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 14,
+            "name": "tuoitre.vn",
+            "raw_hex": "c00c000100010000012c00047b1e977d",
+            "rdata": "123.30.151.125",
+            "rdlength": 4,
+            "section": "answer",
+            "ttl": 300,
+            "type_code": 1,
+            "type_name": "A"
+          }
+        ],
+        "rtt_ms": 57.104,
+        "server_ip": "8.8.8.8",
+        "server_port": 53,
+        "tcp_stream": 0,
+        "traffic": {
+          "handshake_frames": [
+            9,
+            10,
+            11
+          ],
+          "overhead_ratio": 0.8385,
+          "packet_count": 10,
+          "session_duration_ms": 156.572,
+          "stream_frames": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            17,
+            19,
+            21
+          ],
+          "total_dns_length_prefix_bytes": 4,
+          "total_dns_message_bytes": 104,
+          "total_frame_bytes": 784,
+          "total_ip_header_bytes": 200,
+          "total_ip_plus_transport_header_bytes": 536,
+          "total_protocol_overhead_bytes": 540,
+          "total_transport_header_bytes": 336
+        },
+        "transport": "tcp",
+        "tx_id": 22878,
+        "tx_id_hex": "0x595e"
+      },
+      "udp_recursive_resolver": {
+        "client_ip": "172.25.66.57",
+        "client_port": 49055,
+        "closure": {
+          "applicable": false,
+          "events": [],
+          "frames": [],
+          "initiator": null,
+          "status": "not_applicable_udp_stateless"
+        },
+        "edns0": {
+          "legacy_512b_udp": true,
+          "query_edns0_present": false,
+          "query_edns0_udp_size": null,
+          "response_edns0_present": false,
+          "response_edns0_udp_size": null
+        },
+        "exchange_id": 1,
+        "first_to_answer_ms": 54.569,
+        "length_prefixes": {
+          "applicable": false,
+          "query_length_prefix": null,
+          "response_length_prefix": null
+        },
+        "qclass": 1,
+        "qname": "tuoitre.vn",
+        "qtype": 1,
+        "qtype_name": "A",
+        "query_counts": {
+          "ancount": 0,
+          "arcount": 0,
+          "nscount": 0,
+          "qdcount": 1
+        },
+        "query_dns_message_bytes": 28,
+        "query_flags": {
+          "aa": 0,
+          "ad": 0,
+          "cd": 0,
+          "opcode": 0,
+          "qr": 0,
+          "ra": 0,
+          "raw_hex": "0x0100",
+          "rcode": 0,
+          "rcode_name": "NOERROR",
+          "rd": 1,
+          "tc": 0,
+          "z": 0
+        },
+        "query_frame": 1,
+        "query_timestamp_epoch": 1795971302.3745925,
+        "query_timestamp_relative": 0.0,
+        "query_udp_length": 36,
+        "question_wire": {
+          "labels": [
+            {
+              "hex": "0774756f69747265",
+              "label": "tuoitre",
+              "length": 7
+            },
+            {
+              "hex": "02766e",
+              "label": "vn",
+              "length": 2
+            },
+            {
+              "hex": "00",
+              "label": "",
+              "length": 0
+            }
+          ],
+          "observed_qname_hex": "0774756f6974726502766e00",
+          "observed_question_hex": "0774756f6974726502766e0000010001",
+          "qclass": 1,
+          "qclass_name": "IN",
+          "qname": "tuoitre.vn",
+          "qtype": 1,
+          "qtype_name": "A",
+          "rfc1035_qname_hex": "0774756f6974726502766e00",
+          "rfc1035_question_bytes": 16,
+          "rfc1035_question_hex": "0774756f6974726502766e0000010001",
+          "wire_matches_rfc1035": true
+        },
+        "response_counts": {
+          "ancount": 3,
+          "arcount": 0,
+          "nscount": 0,
+          "qdcount": 1
+        },
+        "response_dns_message_bytes": 76,
+        "response_flags": {
+          "aa": 0,
+          "ad": 0,
+          "cd": 0,
+          "opcode": 0,
+          "qr": 1,
+          "ra": 1,
+          "raw_hex": "0x8180",
+          "rcode": 0,
+          "rcode_name": "NOERROR",
+          "rd": 1,
+          "tc": 0,
+          "z": 0
+        },
+        "response_frame": 2,
+        "response_timestamp_epoch": 1795971302.4291618,
+        "response_timestamp_relative": 0.054569239,
+        "response_udp_length": 84,
+        "rrs": [
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 2,
+            "name": "tuoitre.vn",
+            "raw_hex": "c00c000100010000012c00040ee10a18",
+            "rdata": "14.225.10.24",
+            "rdlength": 4,
+            "section": "answer",
+            "ttl": 300,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 2,
+            "name": "tuoitre.vn",
+            "raw_hex": "c00c000100010000012c00047b1e977d",
+            "rdata": "123.30.151.125",
+            "rdlength": 4,
+            "section": "answer",
+            "ttl": 300,
+            "type_code": 1,
+            "type_name": "A"
+          },
+          {
+            "class_code": 1,
+            "class_name": "IN",
+            "frame_number": 2,
+            "name": "tuoitre.vn",
+            "raw_hex": "c00c000100010000012c00040ee1c793",
+            "rdata": "14.225.199.147",
+            "rdlength": 4,
+            "section": "answer",
+            "ttl": 300,
+            "type_code": 1,
+            "type_name": "A"
+          }
+        ],
+        "rtt_ms": 54.569,
+        "server_ip": "8.8.8.8",
+        "server_port": 53,
+        "tcp_stream": null,
+        "traffic": {
+          "handshake_frames": [],
+          "overhead_ratio": 0.35,
+          "packet_count": 2,
+          "session_duration_ms": 54.569,
+          "stream_frames": [
+            1,
+            2
+          ],
+          "total_dns_length_prefix_bytes": 0,
+          "total_dns_message_bytes": 104,
+          "total_frame_bytes": 188,
+          "total_ip_header_bytes": 40,
+          "total_ip_plus_transport_header_bytes": 56,
+          "total_protocol_overhead_bytes": 56,
+          "total_transport_header_bytes": 16
+        },
+        "transport": "udp",
+        "tx_id": 37720,
+        "tx_id_hex": "0x9358"
+      }
+    },
+    "udp_tc_to_tcp_retry": {
+      "genuine_any_peer_retry_detected": true,
+      "genuine_root_retry_detected": true,
+      "primary_root_retry": {
+        "forced_tcp_comparison": {
+          "different_peers": true,
+          "elapsed_difference_ms": 200.937,
+          "forced_tcp_exchange_id": 3,
+          "forced_tcp_first_to_answer_ms": 107.52,
+          "forced_tcp_qname": "tuoitre.vn",
+          "forced_tcp_server_ip": "8.8.8.8",
+          "note": "Descriptive comparison (retry total minus forced TCP first-to-answer) across two different peers (198.41.0.4 vs 8.8.8.8)."
+        },
+        "is_root_peer": true,
+        "qname": "tuoitre.vn",
+        "qtype_name": "A",
+        "same_peer_verified": true,
+        "same_question_verified": true,
+        "server_ip": "198.41.0.4",
+        "status": "observed",
+        "tcp_exchange_id": 8,
+        "tcp_handshake_frames": [
+          35,
+          36,
+          37
+        ],
+        "tcp_length_prefixes": {
+          "applicable": true,
+          "query_length_prefix": 28,
+          "response_length_prefix": 520
+        },
+        "tcp_response_tc_flag": 0,
+        "tcp_retry_query_frame": 38,
+        "tcp_retry_response_frame": 39,
+        "time_delta_ms": 102.402,
+        "total_udp_query_to_tcp_response_ms": 308.457,
+        "udp_dns_message_bytes": 520,
+        "udp_exchange_id": 7,
+        "udp_legacy_512b": true,
+        "udp_query_frame": 33,
+        "udp_response_tc_flag": 1,
+        "udp_truncated_response_datagram_bytes": 500,
+        "udp_truncated_response_dns_bytes": 492,
+        "udp_truncated_response_frame": 34
+      },
+      "retries": [
+        {
+          "forced_tcp_comparison": {
+            "different_peers": true,
+            "elapsed_difference_ms": 200.937,
+            "forced_tcp_exchange_id": 3,
+            "forced_tcp_first_to_answer_ms": 107.52,
+            "forced_tcp_qname": "tuoitre.vn",
+            "forced_tcp_server_ip": "8.8.8.8",
+            "note": "Descriptive comparison (retry total minus forced TCP first-to-answer) across two different peers (198.41.0.4 vs 8.8.8.8)."
+          },
+          "is_root_peer": true,
+          "qname": "tuoitre.vn",
+          "qtype_name": "A",
+          "same_peer_verified": true,
+          "same_question_verified": true,
+          "server_ip": "198.41.0.4",
+          "status": "observed",
+          "tcp_exchange_id": 8,
+          "tcp_handshake_frames": [
+            35,
+            36,
+            37
+          ],
+          "tcp_length_prefixes": {
+            "applicable": true,
+            "query_length_prefix": 28,
+            "response_length_prefix": 520
+          },
+          "tcp_response_tc_flag": 0,
+          "tcp_retry_query_frame": 38,
+          "tcp_retry_response_frame": 39,
+          "time_delta_ms": 102.402,
+          "total_udp_query_to_tcp_response_ms": 308.457,
+          "udp_dns_message_bytes": 520,
+          "udp_exchange_id": 7,
+          "udp_legacy_512b": true,
+          "udp_query_frame": 33,
+          "udp_response_tc_flag": 1,
+          "udp_truncated_response_datagram_bytes": 500,
+          "udp_truncated_response_dns_bytes": 492,
+          "udp_truncated_response_frame": 34
+        },
+        {
+          "forced_tcp_comparison": {
+            "different_peers": true,
+            "elapsed_difference_ms": 462.263,
+            "forced_tcp_exchange_id": 3,
+            "forced_tcp_first_to_answer_ms": 107.52,
+            "forced_tcp_qname": "tuoitre.vn",
+            "forced_tcp_server_ip": "8.8.8.8",
+            "note": "Descriptive comparison (retry total minus forced TCP first-to-answer) across two different peers (198.41.0.4 vs 8.8.8.8)."
+          },
+          "is_root_peer": true,
+          "qname": "tuoitre.vn",
+          "qtype_name": "A",
+          "same_peer_verified": true,
+          "same_question_verified": true,
+          "server_ip": "198.41.0.4",
+          "status": "observed",
+          "tcp_exchange_id": 10,
+          "tcp_handshake_frames": [
+            46,
+            47,
+            48
+          ],
+          "tcp_length_prefixes": {
+            "applicable": true,
+            "query_length_prefix": 28,
+            "response_length_prefix": 520
+          },
+          "tcp_response_tc_flag": 0,
+          "tcp_retry_query_frame": 49,
+          "tcp_retry_response_frame": 50,
+          "time_delta_ms": 123.059,
+          "total_udp_query_to_tcp_response_ms": 569.783,
+          "udp_dns_message_bytes": 520,
+          "udp_exchange_id": 9,
+          "udp_legacy_512b": true,
+          "udp_query_frame": 44,
+          "udp_response_tc_flag": 1,
+          "udp_truncated_response_datagram_bytes": 500,
+          "udp_truncated_response_dns_bytes": 492,
+          "udp_truncated_response_frame": 45
+        }
+      ],
+      "status": "observed",
+      "truncated_udp_response_count": 2,
+      "truncated_udp_response_frames": [
+        34,
+        45
+      ]
+    }
+  },
+  "observations_and_unknowns": {
+    "observations": [
+      {
+        "claim": "UDP recursive DNS exchange for tuoitre.vn via 8.8.8.8",
+        "details": "tx_id=0x9358, packets=2, legacy_512b_udp=True",
+        "frames": [
+          1,
+          2
+        ],
+        "status": "observed"
+      },
+      {
+        "claim": "TCP DNS exchange (set vc) for tuoitre.vn via 8.8.8.8",
+        "details": "tx_id=0x595e, packets=10, len_prefixes=28/76, closure=graceful_fin_complete",
+        "frames": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          17,
+          19,
+          21
+        ],
+        "status": "observed"
+      },
+      {
+        "claim": "Direct query for tuoitre.vn to root server 198.41.0.4",
+        "details": "transport=udp, rcode=NOERROR, authority_rrs=8",
+        "frames": [
+          33,
+          34
+        ],
+        "status": "observed"
+      },
+      {
+        "claim": "Root server IPv4 198.41.0.4 observed in capture DNS answer",
+        "details": "Learned dynamically from root-servers.net A record in capture.",
+        "frames": [
+          32
+        ],
+        "status": "observed"
+      },
+      {
+        "claim": "Genuine UDP TC=1 followed by TCP retry of tuoitre.vn (A) to root peer 198.41.0.4",
+        "details": "time_delta_ms=102.402",
+        "frames": [
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39
+        ],
+        "status": "observed"
+      }
+    ],
+    "unknowns": [
+      {
+        "item": "Upstream recursive resolution path behind the recursive resolver",
+        "reason": "Client-side packet capture observes only client<->resolver traffic, not resolver-to-authoritative upstream queries.",
+        "status": "unknown"
+      }
+    ]
+  },
+  "schema_version": "1.0.0"
+}

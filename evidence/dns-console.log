@@ -1,0 +1,159 @@
+Script started on 2026-11-29 16:55:01+00:00 [COMMAND="nslookup" <not executed on terminal>]
+server 8.8.8.8
+> server 8.8.8.8
+Default server: 8.8.8.8
+Address: 8.8.8.8#53
+> tuoitre.vn
+Server:		8.8.8.8
+Address:	8.8.8.8#53
+
+Non-authoritative answer:
+Name:	tuoitre.vn
+Address: 14.225.10.24
+Name:	tuoitre.vn
+Address: 123.30.151.125
+Name:	tuoitre.vn
+Address: 14.225.199.147
+> set vc
+> tuoitre.vn
+Server:		8.8.8.8
+Address:	8.8.8.8#53
+
+Non-authoritative answer:
+Name:	tuoitre.vn
+Address: 14.225.199.147
+Name:	tuoitre.vn
+Address: 14.225.10.24
+Name:	tuoitre.vn
+Address: 123.30.151.125
+> set novc
+> set type=ns
+> .
+Server:		8.8.8.8
+Address:	8.8.8.8#53
+
+Non-authoritative answer:
+.	nameserver = h.root-servers.net.
+.	nameserver = l.root-servers.net.
+.	nameserver = k.root-servers.net.
+.	nameserver = i.root-servers.net.
+.	nameserver = a.root-servers.net.
+.	nameserver = m.root-servers.net.
+.	nameserver = f.root-servers.net.
+.	nameserver = b.root-servers.net.
+.	nameserver = e.root-servers.net.
+.	nameserver = j.root-servers.net.
+.	nameserver = d.root-servers.net.
+.	nameserver = g.root-servers.net.
+.	nameserver = c.root-servers.net.
+
+Authoritative answers can be found from:
+> set type=a
+> a.root-servers.net
+Server:		8.8.8.8
+Address:	8.8.8.8#53
+
+Non-authoritative answer:
+Name:	a.root-servers.net
+Address: 198.41.0.4
+> server 198.41.0.4
+Default server: 198.41.0.4
+Address: 198.41.0.4#53
+> tuoitre.vn
+;; Truncated, retrying in TCP mode.
+Server:		198.41.0.4
+Address:	198.41.0.4#53
+
+Non-authoritative answer:
+*** Can't find tuoitre.vn: No answer
+> set debug
+> tuoitre.vn
+;; Truncated, retrying in TCP mode.
+Server:		198.41.0.4
+Address:	198.41.0.4#53
+
+------------
+    QUESTIONS:
+	tuoitre.vn, type = A, class = IN
+    ANSWERS:
+    AUTHORITY RECORDS:
+    ->  vn
+	nameserver = c.dns-servers.vn.
+	ttl = 172800
+    ->  vn
+	nameserver = a.dns-servers.vn.
+	ttl = 172800
+    ->  vn
+	nameserver = e.dns-servers.vn.
+	ttl = 172800
+    ->  vn
+	nameserver = g.dns-servers.vn.
+	ttl = 172800
+    ->  vn
+	nameserver = b.dns-servers.vn.
+	ttl = 172800
+    ->  vn
+	nameserver = d.dns-servers.vn.
+	ttl = 172800
+    ->  vn
+	nameserver = f.dns-servers.vn.
+	ttl = 172800
+    ->  vn
+	nameserver = h.dns-servers.vn.
+	ttl = 172800
+    ADDITIONAL RECORDS:
+    ->  c.dns-servers.vn
+	internet address = 203.119.38.105
+	ttl = 172800
+    ->  c.dns-servers.vn
+	has AAAA address 2001:dc8:c000:7::105
+	ttl = 172800
+    ->  a.dns-servers.vn
+	internet address = 194.0.1.18
+	ttl = 172800
+    ->  a.dns-servers.vn
+	has AAAA address 2001:678:4::12
+	ttl = 172800
+    ->  e.dns-servers.vn
+	internet address = 203.119.60.105
+	ttl = 172800
+    ->  e.dns-servers.vn
+	has AAAA address 2001:dc8:1000:2::105
+	ttl = 172800
+    ->  g.dns-servers.vn
+	internet address = 204.61.216.115
+	ttl = 172800
+    ->  g.dns-servers.vn
+	has AAAA address 2001:500:14:6115:ad::1
+	ttl = 172800
+    ->  b.dns-servers.vn
+	internet address = 203.119.73.105
+	ttl = 172800
+    ->  b.dns-servers.vn
+	has AAAA address 2001:dc8:1:2::105
+	ttl = 172800
+    ->  d.dns-servers.vn
+	internet address = 203.119.44.105
+	ttl = 172800
+    ->  d.dns-servers.vn
+	has AAAA address 2001:dc8:8000:2::105
+	ttl = 172800
+    ->  f.dns-servers.vn
+	internet address = 203.119.68.105
+	ttl = 172800
+    ->  f.dns-servers.vn
+	has AAAA address 2001:dc8:d000:2::105
+	ttl = 172800
+    ->  h.dns-servers.vn
+	internet address = 202.47.142.105
+	ttl = 172800
+    ->  h.dns-servers.vn
+	has AAAA address 2001:dc8:6000::105
+	ttl = 172800
+------------
+Non-authoritative answer:
+*** Can't find tuoitre.vn: No answer
+> exit
+
+
+Script done on 2026-11-29 16:55:10+00:00 [COMMAND_EXIT_CODE="0"]

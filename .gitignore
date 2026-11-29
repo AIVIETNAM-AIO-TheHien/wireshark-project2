@@ -13,7 +13,7 @@ dist/
 venv/
 env/
 
-# Task outputs, handoff bundles, and captures (never commit binary or real lab data)
+# Scratch outputs and handoff bundles. Evidence checked into evidence/ is curated explicitly.
 out/
 output/
 outputs/

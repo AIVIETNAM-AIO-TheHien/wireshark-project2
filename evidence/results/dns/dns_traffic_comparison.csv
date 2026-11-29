@@ -1,0 +1,4 @@
+role,exchange_id,qname,transport,server_ip,client_port,server_port,tx_id_hex,query_frame,response_frame,packet_count,total_frame_bytes,total_ip_header_bytes,total_transport_header_bytes,total_ip_plus_transport_header_bytes,total_dns_length_prefix_bytes,total_dns_message_bytes,total_protocol_overhead_bytes,overhead_ratio,rtt_ms,first_to_answer_ms,session_duration_ms,closure_status
+udp_recursive_resolver,1,tuoitre.vn,udp,8.8.8.8,49055,53,0x9358,1,2,2,188,40,16,56,0,104,56,0.35,54.569,54.569,54.569,not_applicable_udp_stateless
+tcp_recursive_resolver,3,tuoitre.vn,tcp,8.8.8.8,38263,53,0x595e,12,14,10,784,200,336,536,4,104,540,0.8385,57.104,107.52,156.572,graceful_fin_complete
+root_server_iterative,7,tuoitre.vn,udp,198.41.0.4,48849,53,0x188a,33,34,2,604,40,16,56,0,520,56,0.0972,101.12,101.12,101.12,not_applicable_udp_stateless

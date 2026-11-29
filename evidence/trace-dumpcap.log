@@ -1,0 +1,4 @@
+Capturing on 'eth0'
+File: traceroute.pcapng
+Packets captured: 208
+Packets received/dropped on interface 'eth0': 208/0 (pcap:0/dumpcap:0/flushed:0/ps_ifdrop:0) (100.0%)

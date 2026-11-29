@@ -1,0 +1,11 @@
+phase,frame_number,direction,flags,seq,ack,tcp_len,detail
+handshake_syn,1,client_to_server,SYN,0,0,0,mss=1460
+handshake_syn_ack,2,server_to_client,"SYN,ACK",0,1,0,mss=1363
+handshake_ack,3,client_to_server,ACK,1,1,0,
+server_greeting_220,4,server_to_client,"PSH,ACK",1,,49,1 + 49 = 50
+client_greeting_ack,5,client_to_server,ACK,,50,,matches=True
+data_terminator,34,client_to_server,"PSH,ACK",,,,imf_frame=34
+teardown,42,server_to_client,"FIN,ACK",202,265,0,"tsval=2309299589,tsecr=997659990"
+teardown,43,client_to_server,ACK,265,203,0,"tsval=997659993,tsecr=2309299589"
+teardown,44,client_to_server,"FIN,ACK",265,203,0,"tsval=997659993,tsecr=2309299589"
+teardown,45,server_to_client,ACK,203,266,0,"tsval=2309299596,tsecr=997659993"
