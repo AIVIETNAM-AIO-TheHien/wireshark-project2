@@ -1,12 +1,14 @@
 # Bằng chứng Wireshark Project 2
 
-Các số frame DNS và traceroute dưới đây dùng hai capture cùng thư mục. Số frame SMTP dùng [bản sao nguyên vẹn của capture giảng viên phát](reference/smtp-2026.pcapng). Hai phiên mới chạy tuần tự trên Ubuntu 24.04 WSL2, interface eth0. Giữ nguyên các capture này khi trích dẫn và đối chiếu [SHA-256](SHA256SUMS.txt). Thư mục [images](images/) có ảnh Wireshark đánh dấu đỏ. Tên ảnh bắt đầu bằng số thí nghiệm.
+Các số frame DNS và traceroute dưới đây dùng hai capture cùng thư mục. Số frame SMTP dùng [bản sao nguyên vẹn của capture giảng viên phát](reference/smtp-2026.pcapng). Hai phiên đo chạy tuần tự trên Ubuntu 24.04 WSL2, interface eth0. Giữ nguyên các capture này khi trích dẫn và đối chiếu [SHA-256](SHA256SUMS.txt). Các ảnh trong [images](images/) chụp từ những capture này trong Wireshark. Khung đỏ đậm đánh dấu dòng gói, trường hoặc byte cần đọc. Tên ảnh bắt đầu bằng số thí nghiệm.
 
 Các bảng do CLI xuất nằm ở [DNS](results/dns/dns_traffic_comparison.csv), [SMTP](results/smtp/smtp_dialogue.csv) và [traceroute](results/trace/trace_comparison.csv). Trong từng thư mục kết quả có thêm JSON và CSV chi tiết. Dùng bảng ở trang này khi cần số liệu theo dòng console hoặc theo phạm vi cả A lẫn AAAA.
 
 ## DNS
 
 Log đầy đủ ở [dns-console.log](dns-console.log). Hai lệnh `tuoitre.vn` đầu tiên của BIND nslookup mặc định hỏi cả A và AAAA. Đối chiếu cùng query A cho bảng chính và ghi thêm tổng cả hai query cho toàn lệnh.
+
+Khi trích log, ghép Step 2 `tuoitre.vn` với frame 1–4; Step 3 `set vc` với frame 9–28; Step 4 `set type=ns` đến tra `a.root-servers.net` với frame 29–32; lần đầu thấy `Truncated, retrying in TCP mode.` với frame 33–39; và `set debug` với frame 44–50. Log và capture xác nhận các phiên truy vấn này. Lần thu ban đầu chưa có bằng chứng xác nhận mã thoát của lệnh xóa cache.
 
 | Exp. | Kết quả đo và số frame | Ảnh |
 |---|---|---|
@@ -18,12 +20,19 @@ Log đầy đủ ở [dns-console.log](dns-console.log). Hai lệnh `tuoitre.vn`
 
 Query gửi ID 16-bit để ghép reply cùng transaction, peer và câu hỏi. QR phân biệt query/reply, Opcode cho loại thao tác, AA đánh dấu trả lời có thẩm quyền, TC báo cắt ngắn, RD yêu cầu recursion, RA báo server hỗ trợ recursion và RCODE là trạng thái. Bốn count cho số entry trong Question/Answer/Authority/Additional. Cổng 53 là cổng dịch vụ; cổng tạm của client phân biệt các socket. TTL ghi thời gian RR còn có thể dùng trong cache. Với 8.8.8.8, RD=1 và RA=1 cho phép truy vấn recursive; root với RA=0 trả referral để resolver có thể tự tiếp tục iterative. Step 3 người dùng chọn TCP bằng `set vc`; Step 5 nslookup thấy TC và tự retry.
 
+- **TN1** có thêm cây DNS của query frame 1, các bản ghi A và thời gian phản hồi ở frame 2. [Cây DNS của query](images/01-dns-expanded-query.png) · [Các bản ghi A và thời gian phản hồi](images/01-dns-expanded-answers.png)
+- **TN2** đánh dấu hai byte `00 1c` ở frame 12 và `00 4c` ở frame 14. [Query](images/02-dns-prefix-query.png) · [Response](images/02-dns-prefix-response.png)
+- **TN4** hiện `RD` và `UDP len` cùng `TC`, `AA`, `RA` và số bản ghi. [Chuỗi fallback](images/04-dns-fallback.png)
+- **TN5** mở Authority và Additional của frame 50 để đối chiếu danh sách NS và glue với log `set debug`. [Cây DNS của referral](images/05-dns-referral-records.png)
+
 | Phạm vi | UDP frame / bytes / IP+UDP / tới answer | TCP frame / bytes / IP+TCP / tới answer |
 |---|---|---|
 | Cùng question A | 2 / 188 B / 56 B / 54.569 ms | 10 / 784 B / 536 B / 107.520 ms |
 | Toàn bộ A + AAAA | 4 / 393 B / 112 B / 111.712 ms | 20 / 1585 B / 1072 B / 206.249 ms |
 
 Bytes lấy từ `frame.len`. Hai cột header tính độ dài IP và transport thực tế, không cộng Ethernet hay prefix DNS. Frame/bytes gồm phần đóng các TCP stream. Thời gian đo từ frame đầu đến frame chứa phản hồi cuối trong phạm vi hàng. Riêng A, TCP tốn thêm 8 frame, 596 B trên dây, 480 B header và 52.951 ms ở lượt đo này.
+
+Đối chiếu kích thước TN5 theo cùng một đơn vị là byte của **thông điệp DNS**. Frame 2 có 76 B, frame 34 có 492 B và frame 39/50 có 520 B. Hai frame UDP lần lượt có `udp.length` là 84 B và 500 B, tính cả 8 B header UDP. Từ frame 34 sang 39, bản ghi `h.dns-servers.vn. AAAA` bổ sung 16 B địa chỉ và 12 B cho tên nén, loại, lớp, TTL và RDLENGTH. Tổng tăng 28 B, vượt giới hạn 512 B dùng trong lượt này. Bảng chi tiết nằm trong [dns_rrs.csv](results/dns/dns_rrs.csv).
 
 ## SMTP
 
@@ -44,9 +53,13 @@ Bytes lấy từ `frame.len`. Hai cột header tính độ dài IP và transport
 | 24, 26, 28, 30, 32, 34 / 36 | C gửi message và dấu kết thúc / S 250 |
 | 38 / 40 | C QUIT / S 221 |
 
+Ảnh [envelope, IMF và dấu kết thúc](images/08-smtp-envelope-imf.png) đối chiếu `MAIL FROM` ở frame 10 và `RCPT TO` ở frame 14 với hai header được mở ở frame 34. Ba byte `2e 0d 0a` ở cuối frame 34 là dấu chấm và CRLF. CRLF của dòng trước nằm ở cuối phần dữ liệu liền trước.
+
 ## Traceroute
 
 Hai log gốc là [UDP](trace-udp.log) và [ICMP](trace-icmp.log). Lệnh UDP `traceroute -n -p 53 8.8.8.8`. Lệnh ICMP `traceroute -n -I 8.8.8.8` chạy dưới root trong WSL. Ubuntu traceroute 2.1.5 gửi đồng thời nhiều probe, quan sát thêm cả các probe vượt hop đích trước khi chương trình nhận phản hồi.
+
+Trên đúng phiên bản Linux 2.1.5, mục `-p port, --port=port` trong `man traceroute` ghi rằng với UDP, `-p` đặt cổng đích ban đầu và cổng tăng sau mỗi probe. Sáu probe đầu trong capture xác nhận cổng 53–58. Bộ lọc `dns` trả frame 1 và 17. Frame 1 là probe đi đến UDP port 53. Frame 17 là ICMP Time Exceeded có trích lại probe 1 bên trong payload, nên Wireshark cũng thấy lớp DNS ở phần được trích. Cả hai dòng cùng phản ánh một probe traceroute.
 
 | Exp. | Kết quả đo và số frame | Ảnh |
 |---|---|---|
@@ -64,6 +77,10 @@ Hai log gốc là [UDP](trace-udp.log) và [ICMP](trace-icmp.log). Lệnh UDP `t
 | 5 | 2 | 46180 | 57 | 32 B |
 | 6 | 2 | 35256 | 58 | 32 B |
 
+- **TN10** hiện probe TTL 6 ở frame 16 ngay trước reply đầu tiên ở frame 17. Bộ lọc `dns` hiện cả probe gốc và phần trích trong ICMP. [Frame 1–17](images/10-trace-first-reply.png) · [Bộ lọc `dns`](images/10-trace-dns-dissector.png)
+- **TN11** có frame 50–52 ở TTL 11. Bộ lọc ICMP type 3 hoặc 11 theo các cổng đích đã trích trả về 0 gói, khớp dòng `11  * * *` trong log UDP. [Bộ lọc TTL 11](images/11-trace-timeout-probes.png) · [Ảnh bộ lọc ICMP](images/11-trace-timeout-replies.png)
+- **TN12** có sáu Echo Request đầu ở frame 118–123, TTL 1 rồi 2, ID 522 và sequence 1–6. Echo Reply từ đích khớp dòng hop 12 trong log ICMP. [Sáu Echo Request đầu](images/12-trace-icmp-probes.png) · [Phản hồi từ đích](images/12-trace-icmp-destination.png)
+
 | Phép đo | UDP | ICMP |
 |---|---:|---:|
 | Số dòng hop console | 30 | 12 |
@@ -73,3 +90,5 @@ Hai log gốc là [UDP](trace-udp.log) và [ICMP](trace-icmp.log). Lệnh UDP `t
 | Kết thúc | Qua hop tối đa 30, không có reply đích | Echo Reply đầu khớp probe TTL 12, công cụ dừng ở hop 12 |
 
 ICMP capture còn ghi một số probe đã gửi khi đang đợi phản hồi, đến TTL 16. Đếm tất cả 46 frame Echo Request trực tiếp, tránh đếm bản sao nằm trong ICMP error bằng cách kiểm tra protocol ngoài cùng.
+
+Với đường đi đã đo tới `8.8.8.8`, chọn ICMP để xác nhận tới đích vì Echo Reply khớp probe TTL 12. Để kiểm tra dịch vụ DNS, dùng truy vấn DNS thật và xác nhận phản hồi của ứng dụng. Capture UDP chỉ cho thấy không có phản hồi kết thúc từ đích. Dữ liệu hiện có chưa xác định được thiết bị hoặc chính sách nào gây ra kết quả đó.

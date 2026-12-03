@@ -7,7 +7,7 @@ Public educational Wireshark lab CLI for capturing and analyzing **SMTP**, **DNS
 The [evidence index](evidence/evidence-index.md) maps all 13 experiments to capture frames, console logs and marked screenshots. Run the analysis on a fresh clone with Python and TShark.
 
 - Three original captures for SMTP, DNS and traceroute, with capture hashes in [SHA256SUMS.txt](evidence/SHA256SUMS.txt).
-- 21 marked Wireshark screenshots in [evidence/images/](evidence/images/).
+- 28 marked Wireshark screenshots in [evidence/images/](evidence/images/).
 - Analysis tables and JSON in [evidence/results/](evidence/results/).
 
 From the repo root, verify the published evidence and regenerate the analysis into `out/replay`.
